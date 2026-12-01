@@ -359,19 +359,22 @@
     font-size:.66rem;
     letter-spacing:.2em;
     text-transform:uppercase;
-    color:rgba(94,27,47,.55);
+    color:rgba(94,27,47,.68);
   }
   .cota-acao .sinal{
     display:grid;
     place-items:center;
-    width:15px;
-    height:15px;
+    width:17px;
+    height:17px;
     border:1px solid currentColor;
     border-radius:50%;
-    font-size:.6rem;
+    font-family:system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size:.8rem;
+    font-weight:500;
     letter-spacing:0;
     line-height:1;
     flex:none;
+    transform:translateY(-1px);
   }
   .cota.no-carrinho{
     border-color:#3E5730;
@@ -380,8 +383,8 @@
   .cota.no-carrinho .cota-acao{ color:#3E5730; }
 
   /* ---- barra do carrinho ---- */
-  :root{ --barra-h:0px; }
-  body.com-carrinho{ --barra-h:84px; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  :root{ --barra-h:84px; }
+  body{ padding-bottom:calc(78px + env(safe-area-inset-bottom)); }
 
   .barra{
     position:fixed;
@@ -398,6 +401,21 @@
     background:linear-gradient(180deg, var(--vinho) 0%, var(--vinho-esc) 100%);
     border-top:1px solid var(--dourado);
     box-shadow:0 -16px 32px -18px rgba(0,0,0,.7);
+    transition:background .2s ease;
+  }
+  .barra.vazia{
+    background:linear-gradient(180deg, #FBF7EC 0%, #F1E7CF 100%);
+    border-top:1px solid rgba(198,162,76,.55);
+    box-shadow:0 -12px 26px -20px rgba(42,36,28,.45);
+  }
+  .barra.vazia .barra-total{ color:var(--vinho); }
+  .barra.vazia .barra-itens{ color:var(--tinta-suave); letter-spacing:.12em; }
+  .barra.vazia .barra-ver{ display:none; }
+  .barra.vazia .barra-copiar{
+    background:transparent;
+    color:rgba(94,27,47,.40);
+    border-color:rgba(94,27,47,.20);
+    cursor:default;
   }
   .barra-info{
     display:flex;
@@ -690,10 +708,10 @@
     bottom:calc(22px + var(--barra-h));
     transform:translate(-50%,140%);
     z-index:50;
-    display:flex;
-    align-items:center;
-    gap:9px;
+    display:block;
+    width:max-content;
     max-width:calc(100vw - 32px);
+    text-align:center;
     background:var(--vinho-esc);
     color:var(--creme);
     border:1px solid var(--dourado);
@@ -878,14 +896,14 @@
   </div>
 </section>
 
-<div class="barra" id="barra" hidden>
+<div class="barra vazia" id="barra">
   <div class="barra-info">
-    <span class="barra-total" id="barra-total">R$ 0</span>
-    <span class="barra-itens" id="barra-itens">0 presentes</span>
+    <span class="barra-total" id="barra-total">Carrinho vazio</span>
+    <span class="barra-itens" id="barra-itens">toque numa cota para começar</span>
   </div>
   <div class="barra-acoes">
-    <button class="barra-ver" id="barra-ver" type="button" aria-expanded="false">Ver</button>
-    <button class="barra-copiar" id="barra-copiar" type="button">Copiar código</button>
+    <button class="barra-ver" id="barra-ver" type="button" aria-expanded="false" hidden>Ver</button>
+    <button class="barra-copiar" id="barra-copiar" type="button" disabled>Copiar código</button>
   </div>
 </div>
 
@@ -1040,12 +1058,15 @@
     var total = pecas();
     var tem = total > 0;
 
-    barra.hidden = !tem;
-    document.body.classList.toggle("com-carrinho", tem);
+    barra.classList.toggle("vazia", !tem);
+    botaoVer.hidden = !tem;
+    botaoCopiarCarrinho.disabled = !tem;
     if (!tem) fecharPainel();
 
-    document.getElementById("barra-total").textContent = reais(soma());
-    document.getElementById("barra-itens").textContent = total === 1 ? "1 presente" : total + " presentes";
+    document.getElementById("barra-total").textContent = tem ? reais(soma()) : "Carrinho vazio";
+    document.getElementById("barra-itens").textContent = !tem
+      ? "toque numa cota"
+      : (total === 1 ? "1 presente" : total + " presentes");
     document.getElementById("painel-total").textContent = reais(soma());
 
     document.querySelectorAll(".cota[data-id]").forEach(function(botao){
