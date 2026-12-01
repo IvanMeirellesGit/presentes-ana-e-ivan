@@ -15,9 +15,9 @@ Estética puxada do convite impresso: verde-folhagem, rosas vinho, dourado e cre
 
 ## As 50 cotas
 
-A lista fica no array `COTAS` dentro do `index.html`: `{ i: número, t: título, s: complemento, v: valor }`.
+A lista fica no array `COTAS` dentro do `index.html`: `{ i: número, v: valor, t: título, s: complemento }`.
 
-- `v` é o valor sugerido em reais. Hoje todas estão em `0`, que significa **sem valor** — a pessoa digita no app do banco.
+- `v` é o valor sugerido em reais. Hoje todas têm valor: de R$ 13 a R$ 900, somando R$ 8.655 se alguém levasse a lista inteira. `v: 0` desliga o valor e volta o modo "a pessoa digita".
 - A foto de cada cota é `cotas/NN.webp`, com dois dígitos.
 - `COM_FOTO` lista quais números já têm arquivo. Cota sem foto mostra o monograma A & I e não quebra a página.
 
@@ -31,9 +31,11 @@ O script recorta em quadrado, reduz para 480×480, converte para webp, salva em 
 
 ## Como o Pix funciona aqui
 
-- O botão principal, o QR Code, a cota "valor solto" e o carrinho copiam o código Copia e Cola **sem valor**. O app do banco pede quanto a pessoa quer mandar.
-- O carrinho serve para juntar quantas cotas a pessoa quiser: não há limite, nada esgota e várias pessoas podem escolher a mesma cota. Ele guarda a seleção em `localStorage` (chave `presentes-ana-ivan-carrinho`), então sobrevive a recarregar.
-- Se um dia as cotas ganharem valor (`v` maior que zero), o carrinho soma e gera um Pix único com o total, com o campo `54` e o CRC recalculado. Com todas sem valor, ele copia o código sem valor.
+- Cada cota tem valor. Tocar numa cota joga ela no carrinho; tocar de novo aumenta a quantidade.
+- O carrinho soma tudo e gera **um único Pix com o total** (campo `54`, CRC recalculado). Três cotas de R$ 50 viram um Pix de R$ 150.
+- Não há limite de quantidade e nada esgota: várias pessoas podem escolher a mesma cota, e a mesma pessoa pode repetir.
+- O carrinho guarda a seleção em `localStorage` (chave `presentes-ana-ivan-carrinho`), então sobrevive a recarregar.
+- O botão do topo, a cota "valor solto" e o QR Code usam o código **sem valor**, para quem prefere digitar o quanto quiser no app.
 - Recebedor: **IVAN ROBERTO MEIRELLES** · Inter · `ivanmeirellespix@gmail.com`
 
 ## Editar

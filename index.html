@@ -399,6 +399,16 @@
     font-style:italic;
     padding:0 3px;
   }
+  .cota-preco{
+    display:block;
+    margin-top:auto;
+    padding:7px 3px 0;
+    font-size:.9rem;
+    font-weight:600;
+    letter-spacing:.01em;
+    color:#8A6A21;
+    font-variant-numeric:tabular-nums;
+  }
   .cota.no-carrinho{
     border-color:#3E5730;
     background:#F5F7EE;
@@ -837,7 +847,7 @@
 
   <div class="divisor"><span>Cotas divertidas</span></div>
   <h2>Escolha o seu mimo</h2>
-  <p class="subtitulo">São 50 cotas absurdas, sem preço definido. Toque nas que quiser brincar de dar — nenhuma esgota e pode repetir.</p>
+  <p class="subtitulo">São 50 cotas absurdas, com valor de brincadeira. Toque nas que quiser — o carrinho soma tudo e vira um Pix só.</p>
 
   <ul class="cotas" id="cotas"></ul>
 
@@ -986,56 +996,56 @@
      A foto de cada cota é cotas/NN.webp, com o número da lista.
      Sem arquivo, o card mostra o monograma e não quebra. */
   var COTAS = [
-    { i: 1,  t: "Ajuda para o noivo não esquecer o próprio nome", s: "na hora do sim" },
-    { i: 2,  t: "Fundo emergencial para a noiva não surtar", s: "com os detalhes de última hora" },
-    { i: 3,  t: "1 mês de comida que a gente não precisa cozinhar", s: "depois da festa" },
-    { i: 4,  t: "Uma coisa que a gente nem sabia que precisava", s: "para ter na casa" },
-    { i: 5,  t: "Patrocínio para a noiva não gastar tudo em plantinhas" },
-    { i: 6,  t: "Vale-massagem para recuperar as costas", s: "depois da correria" },
-    { i: 7,  t: "Para o noivo manter o cabelo na régua", s: "pelo próximo semestre" },
-    { i: 8,  t: "Taxa de arrependimento zero", s: "ou quase zero" },
-    { i: 9,  t: "Fundo \"comprem algo útil antes da besteira\"" },
-    { i: 10, t: "1 noite de sono ininterrupto", s: "sem garantia de entrega" },
-    { i: 11, t: "Um \"você estava certo\" sem o noivo entrar em choque" },
-    { i: 12, t: "Vale-cafeína para sobreviver à rotina de casados" },
-    { i: 13, t: "Fundo \"a reforma nunca acaba, a esperança sim\"" },
-    { i: 14, t: "Mais uma lembrancinha que ninguém pediu" },
-    { i: 15, t: "Patrocínio oficial da lua de mel econômica", s: "mas com muito amor" },
-    { i: 16, t: "Fundo \"não vamos discutir hoje por bobagem\"" },
-    { i: 17, t: "1 ano de paciência extra", s: "para o trânsito e os boletos" },
-    { i: 18, t: "Ajuda para o noivo lembrar onde deixou a chave" },
-    { i: 19, t: "Kit sobrevivência pós-festa", s: "água, remédio e paz" },
-    { i: 20, t: "Encher a geladeira no primeiro mês de casados" },
-    { i: 21, t: "Vale-brinde à distância", s: "porque o dinheiro vai direto no Pix" },
-    { i: 22, t: "Alguma coisa chique que parece cara", s: "mas foi achado" },
-    { i: 23, t: "Mais um caderninho que vai ficar cheio de anotações" },
-    { i: 24, t: "Para o noivo não virar estátua nas fotos" },
-    { i: 25, t: "O final feliz sem precisar vender nenhum rim" },
-    { i: 26, t: "A fatura do cartão depois da festa" },
-    { i: 27, t: "Massagem para o noivo relaxar", s: "antes de ver a fatura" },
-    { i: 28, t: "Primeiro lugar na fila do buffet", s: "moral garantida" },
-    { i: 29, t: "Aposentadoria dos noivos" },
-    { i: 30, t: "Só pra não dizer que não dei nada" },
-    { i: 31, t: "Fundo \"tirar o frango do congelador a tempo\"" },
-    { i: 32, t: "Para a noiva não adotar mais um bicho", s: "só porque ele fez carinha" },
-    { i: 33, t: "Para o noivo não perder a paciência", s: "montando móvel sem manual" },
-    { i: 34, t: "Vale-lanche da madrugada", s: "quando bate a fome existencial" },
-    { i: 35, t: "Algo que combina com a decoração", s: "e ninguém sabe explicar por quê" },
-    { i: 36, t: "Para o noivo não ficar com cara de paisagem", s: "nas conversas longas" },
-    { i: 37, t: "Mais uma caneca que \"estava em promoção\"" },
-    { i: 38, t: "Fundo \"quem limpa o quê hoje sem ninguém bufar\"" },
-    { i: 39, t: "1 semana de paz com o celular no silencioso" },
-    { i: 40, t: "O imposto invisível de morar junto" },
-    { i: 41, t: "Salva-vidas para quando o delivery atrasar" },
-    { i: 42, t: "Para o noivo não esquecer o aniversário", s: "de namoro e de casamento" },
-    { i: 43, t: "Vale-sorvete para adoçar um dia ruim" },
-    { i: 44, t: "Para a noiva terminar a listinha antiga", s: "antes de fazer uma nova" },
-    { i: 45, t: "O primeiro perrengue turístico oficial do casal" },
-    { i: 46, t: "Coisas óbvias que a gente esquece na pressa" },
-    { i: 47, t: "Para o noivo manter o bom humor", s: "quando a internet cair" },
-    { i: 48, t: "Para a noiva não comprar mais uma vela", s: "incenso ou coisa cheirosa" },
-    { i: 49, t: "Fundo \"Deus tocou no meu coração\"", s: "e eu resolvi caprichar" },
-    { i: 50, t: "Dei o melhor presente", s: "e agora posso me gabar no grupo" }
+    { i: 1,  v: 40,  t: "Ajuda para o noivo não esquecer o próprio nome", s: "na hora do sim" },
+    { i: 2,  v: 120, t: "Fundo emergencial para a noiva não surtar", s: "com os detalhes de última hora" },
+    { i: 3,  v: 600, t: "1 mês de comida que a gente não precisa cozinhar", s: "depois da festa" },
+    { i: 4,  v: 90,  t: "Uma coisa que a gente nem sabia que precisava", s: "para ter na casa" },
+    { i: 5,  v: 230, t: "Patrocínio para a noiva não gastar tudo em plantinhas" },
+    { i: 6,  v: 180, t: "Vale-massagem para recuperar as costas", s: "depois da correria" },
+    { i: 7,  v: 150, t: "Para o noivo manter o cabelo na régua", s: "pelo próximo semestre" },
+    { i: 8,  v: 50,  t: "Taxa de arrependimento zero", s: "ou quase zero" },
+    { i: 9,  v: 200, t: "Fundo \"comprem algo útil antes da besteira\"" },
+    { i: 10, v: 80,  t: "1 noite de sono ininterrupto", s: "sem garantia de entrega" },
+    { i: 11, v: 45,  t: "Um \"você estava certo\" sem o noivo entrar em choque" },
+    { i: 12, v: 60,  t: "Vale-cafeína para sobreviver à rotina de casados" },
+    { i: 13, v: 350, t: "Fundo \"a reforma nunca acaba, a esperança sim\"" },
+    { i: 14, v: 70,  t: "Mais uma lembrancinha que ninguém pediu" },
+    { i: 15, v: 200, t: "Patrocínio oficial da lua de mel econômica", s: "mas com muito amor" },
+    { i: 16, v: 55,  t: "Fundo \"não vamos discutir hoje por bobagem\"" },
+    { i: 17, v: 100, t: "1 ano de paciência extra", s: "para o trânsito e os boletos" },
+    { i: 18, v: 35,  t: "Ajuda para o noivo lembrar onde deixou a chave" },
+    { i: 19, v: 65,  t: "Kit sobrevivência pós-festa", s: "água, remédio e paz" },
+    { i: 20, v: 400, t: "Encher a geladeira no primeiro mês de casados" },
+    { i: 21, v: 30,  t: "Vale-brinde à distância", s: "porque o dinheiro vai direto no Pix" },
+    { i: 22, v: 160, t: "Alguma coisa chique que parece cara", s: "mas foi achado" },
+    { i: 23, v: 48,  t: "Mais um caderninho que vai ficar cheio de anotações" },
+    { i: 24, v: 75,  t: "Para o noivo não virar estátua nas fotos" },
+    { i: 25, v: 900, t: "O final feliz sem precisar vender nenhum rim" },
+    { i: 26, v: 500, t: "A fatura do cartão depois da festa" },
+    { i: 27, v: 190, t: "Massagem para o noivo relaxar", s: "antes de ver a fatura" },
+    { i: 28, v: 120, t: "Primeiro lugar na fila do buffet", s: "moral garantida" },
+    { i: 29, v: 800, t: "Aposentadoria dos noivos" },
+    { i: 30, v: 13,  t: "Só pra não dizer que não dei nada" },
+    { i: 31, v: 42,  t: "Fundo \"tirar o frango do congelador a tempo\"" },
+    { i: 32, v: 250, t: "Para a noiva não adotar mais um bicho", s: "só porque ele fez carinha" },
+    { i: 33, v: 89,  t: "Para o noivo não perder a paciência", s: "montando móvel sem manual" },
+    { i: 34, v: 45,  t: "Vale-lanche da madrugada", s: "quando bate a fome existencial" },
+    { i: 35, v: 140, t: "Algo que combina com a decoração", s: "e ninguém sabe explicar por quê" },
+    { i: 36, v: 38,  t: "Para o noivo não ficar com cara de paisagem", s: "nas conversas longas" },
+    { i: 37, v: 32,  t: "Mais uma caneca que \"estava em promoção\"" },
+    { i: 38, v: 110, t: "Fundo \"quem limpa o quê hoje sem ninguém bufar\"" },
+    { i: 39, v: 95,  t: "1 semana de paz com o celular no silencioso" },
+    { i: 40, v: 130, t: "O imposto invisível de morar junto" },
+    { i: 41, v: 58,  t: "Salva-vidas para quando o delivery atrasar" },
+    { i: 42, v: 66,  t: "Para o noivo não esquecer o aniversário", s: "de namoro e de casamento" },
+    { i: 43, v: 28,  t: "Vale-sorvete para adoçar um dia ruim" },
+    { i: 44, v: 47,  t: "Para a noiva terminar a listinha antiga", s: "antes de fazer uma nova" },
+    { i: 45, v: 320, t: "O primeiro perrengue turístico oficial do casal" },
+    { i: 46, v: 52,  t: "Coisas óbvias que a gente esquece na pressa" },
+    { i: 47, v: 63,  t: "Para o noivo manter o bom humor", s: "quando a internet cair" },
+    { i: 48, v: 44,  t: "Para a noiva não comprar mais uma vela", s: "incenso ou coisa cheirosa" },
+    { i: 49, v: 700, t: "Fundo \"Deus tocou no meu coração\"", s: "e eu resolvi caprichar" },
+    { i: 50, v: 350, t: "Dei o melhor presente", s: "e agora posso me gabar no grupo" }
   ];
 
   /* números de cota que já têm foto em cotas/. Gere com scripts/preparar-cotas.py */
@@ -1064,7 +1074,8 @@
           '<span class="cota-selo" aria-hidden="true">+</span>' +
         '</span>' +
         '<span class="cota-nome">' + c.t + '</span>' +
-        (c.s ? '<span class="cota-sub">' + c.s + '</span>' : '');
+        (c.s ? '<span class="cota-sub">' + c.s + '</span>' : '') +
+        (c.v ? '<span class="cota-preco">' + reais(c.v) + '</span>' : '');
 
       if (temFoto){
         var foto = botao.querySelector(".cota-foto");
