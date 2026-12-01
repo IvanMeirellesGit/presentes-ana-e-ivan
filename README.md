@@ -18,6 +18,7 @@ Estética puxada do convite impresso: verde-folhagem, rosas vinho, dourado e cre
 A lista fica no array `COTAS` dentro do `index.html`: `{ i: número, v: valor, t: título, s: complemento }`.
 
 - `v` é o valor sugerido em reais. Hoje todas têm valor: de R$ 13 a R$ 900, somando R$ 8.655 se alguém levasse a lista inteira. `v: 0` desliga o valor e volta o modo "a pessoa digita".
+- A lista está ordenada do mais barato ao mais caro. `i` é o número da cota original e é ele que liga o card à foto `cotas/NN.webp` — reordenar a lista não troca as imagens.
 - A foto de cada cota é `cotas/NN.webp`, com dois dígitos.
 - `COM_FOTO` lista quais números já têm arquivo. Cota sem foto mostra o monograma A & I e não quebra a página.
 
