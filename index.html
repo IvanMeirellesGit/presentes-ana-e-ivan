@@ -237,7 +237,7 @@
     counter-increment:passo;
     display:flex;
     gap:10px;
-    align-items:baseline;
+    align-items:flex-start;
   }
   .passos li::before{
     content:counter(passo);
@@ -252,8 +252,9 @@
     border:1px solid var(--dourado);
     border-radius:50%;
     background:var(--creme);
-    transform:translateY(1px);
+    transform:translateY(2px);
   }
+  .passos li > span{ flex:1; }
 
   /* ---- QR ---- */
   .qr{
@@ -352,16 +353,250 @@
   .cota-acao{
     margin-top:auto;
     padding-top:6px;
+    display:flex;
+    align-items:center;
+    gap:6px;
     font-size:.66rem;
     letter-spacing:.2em;
     text-transform:uppercase;
     color:rgba(94,27,47,.55);
   }
-  .cota.feita{
-    border-color:#3E5730;
-    background:#F4F7EC;
+  .cota-acao .sinal{
+    display:grid;
+    place-items:center;
+    width:15px;
+    height:15px;
+    border:1px solid currentColor;
+    border-radius:50%;
+    font-size:.6rem;
+    letter-spacing:0;
+    line-height:1;
+    flex:none;
   }
-  .cota.feita .cota-acao{ color:#3E5730; }
+  .cota.no-carrinho{
+    border-color:#3E5730;
+    background:#F5F7EE;
+  }
+  .cota.no-carrinho .cota-acao{ color:#3E5730; }
+
+  /* ---- barra do carrinho ---- */
+  :root{ --barra-h:0px; }
+  body.com-carrinho{ --barra-h:84px; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+
+  .barra{
+    position:fixed;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+    width:min(620px,100%);
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg, var(--vinho) 0%, var(--vinho-esc) 100%);
+    border-top:1px solid var(--dourado);
+    box-shadow:0 -16px 32px -18px rgba(0,0,0,.7);
+  }
+  .barra-info{
+    display:flex;
+    flex-direction:column;
+    line-height:1.15;
+    min-width:0;
+  }
+  .barra-total{
+    font-size:1.16rem;
+    font-weight:600;
+    color:var(--creme);
+    font-variant-numeric:tabular-nums;
+  }
+  .barra-itens{
+    font-size:.62rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--dourado-claro);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .barra-acoes{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex:none;
+  }
+  .barra-ver{
+    font-family:inherit;
+    font-size:.68rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--creme);
+    background:transparent;
+    border:1px solid rgba(227,200,126,.5);
+    border-radius:2px;
+    padding:9px 11px;
+    cursor:pointer;
+  }
+  .barra-ver:hover{ border-color:var(--dourado-claro); }
+  .barra-copiar{
+    font-family:inherit;
+    font-size:.76rem;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--vinho-esc);
+    background:linear-gradient(180deg, #EBD79A 0%, var(--dourado) 100%);
+    border:1px solid var(--dourado-claro);
+    border-radius:2px;
+    padding:10px 14px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .barra-copiar:hover{ background:linear-gradient(180deg,#F3E3B2 0%, #D4B25C 100%); }
+
+  /* ---- painel de itens ---- */
+  .painel{
+    position:fixed;
+    left:50%;
+    bottom:var(--barra-h);
+    transform:translateX(-50%);
+    width:min(620px,100%);
+    max-height:min(62vh, 520px);
+    overflow:auto;
+    z-index:41;
+    background:var(--papel);
+    border-top:1px solid var(--dourado);
+    box-shadow:0 -22px 44px -20px rgba(0,0,0,.55);
+    padding:14px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .painel-topo{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+    padding-bottom:9px;
+    border-bottom:1px solid rgba(198,162,76,.45);
+  }
+  .painel-topo strong{
+    font-family:'Great Vibes', cursive;
+    font-weight:400;
+    font-size:1.5rem;
+    color:var(--vinho);
+    line-height:1;
+  }
+  .painel-fechar{
+    font-family:inherit;
+    font-size:1.35rem;
+    line-height:1;
+    color:var(--tinta-suave);
+    background:transparent;
+    border:0;
+    padding:2px 6px;
+    cursor:pointer;
+  }
+  .painel-fechar:hover{ color:var(--vinho); }
+  .painel-lista{
+    list-style:none;
+    margin:0 0 12px;
+    padding:0;
+    display:grid;
+    gap:2px;
+  }
+  .painel-lista li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 0;
+    border-bottom:1px dashed rgba(198,162,76,.3);
+    font-size:.95rem;
+  }
+  .painel-lista li:last-child{ border-bottom:0; }
+  .painel-item-nome{
+    flex:1;
+    min-width:0;
+    line-height:1.25;
+  }
+  .painel-item-nome small{
+    display:block;
+    font-size:.7rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--tinta-suave);
+  }
+  .qtd{
+    display:flex;
+    align-items:center;
+    gap:2px;
+    flex:none;
+    border:1px solid rgba(198,162,76,.55);
+    border-radius:2px;
+    background:#FFFDF6;
+  }
+  .qtd button{
+    font-family:inherit;
+    font-size:1rem;
+    line-height:1;
+    width:26px;
+    height:28px;
+    color:var(--vinho);
+    background:transparent;
+    border:0;
+    cursor:pointer;
+  }
+  .qtd button:hover{ background:#F4EBD4; }
+  .qtd span{
+    min-width:20px;
+    text-align:center;
+    font-size:.85rem;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+  .painel-item-valor{
+    flex:none;
+    font-size:.9rem;
+    font-weight:600;
+    color:#8A6A21;
+    font-variant-numeric:tabular-nums;
+    min-width:62px;
+    text-align:right;
+  }
+  .painel-rodape{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding-top:10px;
+    border-top:1px solid rgba(198,162,76,.45);
+  }
+  .painel-esvaziar{
+    font-family:inherit;
+    font-size:.66rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--tinta-suave);
+    background:transparent;
+    border:0;
+    padding:6px 0;
+    cursor:pointer;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .painel-esvaziar:hover{ color:var(--vinho); }
+  .painel-total{
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--tinta-suave);
+  }
+  .painel-total b{
+    display:block;
+    font-size:1.2rem;
+    letter-spacing:0;
+    text-transform:none;
+    color:var(--vinho);
+    font-variant-numeric:tabular-nums;
+  }
 
   /* ---- conferência ---- */
   .conferencia{
@@ -452,7 +687,7 @@
   .toast{
     position:fixed;
     left:50%;
-    bottom:26px;
+    bottom:calc(22px + var(--barra-h));
     transform:translate(-50%,140%);
     z-index:50;
     display:flex;
@@ -512,9 +747,9 @@
   <p class="dica" id="dica-principal">Sem valor definido: o app do seu banco vai pedir o valor.</p>
 
   <ol class="passos">
-    <li>Copie o código pelo botão acima.</li>
-    <li>Abra o app do banco e escolha Pix &rarr; Pix Copia e Cola.</li>
-    <li>Cole, digite o valor e confirme o nome <strong>IVAN ROBERTO MEIRELLES</strong>.</li>
+    <li><span>Toque nas cotas que quiser. Dá para repetir e juntar quantas quiser.</span></li>
+    <li><span>Copie o código do carrinho, que fica no rodapé da tela.</span></li>
+    <li><span>No app do banco, escolha Pix &rarr; Pix Copia e Cola, cole e confirme que o recebedor é <strong>IVAN ROBERTO MEIRELLES</strong>.</span></li>
   </ol>
 
   <div class="divisor"><span>ou aponte a câmera</span></div>
@@ -528,87 +763,87 @@
 
   <div class="divisor"><span>Cotas divertidas</span></div>
   <h2>Escolha o seu mimo</h2>
-  <p class="subtitulo">Cada cota já leva o valor dentro do código. Quer outro valor? Escolha o valor livre ou copie só a chave.</p>
+  <p class="subtitulo">Sem quantidade limitada: pode repetir, e quantas pessoas quiserem podem escolher a mesma cota. Vá juntando no carrinho e pague tudo num Pix só.</p>
 
   <ul class="cotas">
     <li>
-      <button class="cota" type="button" data-copiar="50">
+      <button class="cota" type="button" data-id="cafe" data-nome="Café da manhã preguiçoso" data-valor="50">
         <span class="cota-topo">
           <span class="cota-nome">Café da manhã preguiçoso</span>
           <span class="cota-valor">R$ 50</span>
         </span>
         <span class="cota-desc">Café na cama, sem pressa e sem despertador.</span>
-        <span class="cota-acao">Copiar código</span>
+        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
       </button>
     </li>
     <li>
-      <button class="cota" type="button" data-copiar="70">
+      <button class="cota" type="button" data-id="perrengue" data-nome="Cota do perrengue pós-festa" data-valor="70">
         <span class="cota-topo">
           <span class="cota-nome">Cota do perrengue pós-festa</span>
           <span class="cota-valor">R$ 70</span>
         </span>
         <span class="cota-desc">Para o dia seguinte, quando ninguém quer levantar.</span>
-        <span class="cota-acao">Copiar código</span>
+        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
       </button>
     </li>
     <li>
-      <button class="cota" type="button" data-copiar="80">
+      <button class="cota" type="button" data-id="drinks" data-nome="Rodada de drinks na festa" data-valor="80">
         <span class="cota-topo">
           <span class="cota-nome">Rodada de drinks na festa</span>
           <span class="cota-valor">R$ 80</span>
         </span>
         <span class="cota-desc">Um brinde a mais para a nossa saúde.</span>
-        <span class="cota-acao">Copiar código</span>
+        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
       </button>
     </li>
     <li>
-      <button class="cota" type="button" data-copiar="150">
+      <button class="cota" type="button" data-id="jantar" data-nome="Jantar à luz de vela" data-valor="150">
         <span class="cota-topo">
           <span class="cota-nome">Jantar à luz de vela</span>
           <span class="cota-valor">R$ 150</span>
         </span>
         <span class="cota-desc">Uma mesa para dois, com direito a sobremesa.</span>
-        <span class="cota-acao">Copiar código</span>
+        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
       </button>
     </li>
     <li>
-      <button class="cota" type="button" data-copiar="200">
+      <button class="cota" type="button" data-id="barco" data-nome="Passeio de barco" data-valor="200">
         <span class="cota-topo">
           <span class="cota-nome">Passeio de barco</span>
           <span class="cota-valor">R$ 200</span>
         </span>
         <span class="cota-desc">Mar, sol e nenhuma obrigação marcada.</span>
-        <span class="cota-acao">Copiar código</span>
+        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
       </button>
     </li>
     <li>
-      <button class="cota" type="button" data-copiar="300">
+      <button class="cota" type="button" data-id="diaria" data-nome="Diária com vista" data-valor="300">
         <span class="cota-topo">
           <span class="cota-nome">Diária com vista</span>
           <span class="cota-valor">R$ 300</span>
         </span>
         <span class="cota-desc">Um dia inteiro acordando tarde, de frente para o mar.</span>
-        <span class="cota-acao">Copiar código</span>
+        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
       </button>
     </li>
     <li>
-      <button class="cota" type="button" data-copiar="500">
+      <button class="cota" type="button" data-id="upgrade" data-nome="Upgrade na passagem" data-valor="500">
         <span class="cota-topo">
           <span class="cota-nome">Upgrade na passagem</span>
           <span class="cota-valor">R$ 500</span>
         </span>
         <span class="cota-desc">Chegar na lua de mel descansados e com champanhe.</span>
-        <span class="cota-acao">Copiar código</span>
+        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
       </button>
     </li>
     <li class="larga">
-      <button class="cota" type="button" data-copiar="">
+      <button class="cota" type="button" data-livre="1">
         <span class="cota-topo">
           <span class="cota-nome">Valor livre</span>
           <span class="cota-valor">você escolhe</span>
         </span>
-        <span class="cota-desc">O quanto o coração mandar, sem compromisso com nenhuma cota.</span>
-        <span class="cota-acao">Copiar código</span>
+        <span class="cota-desc">Prefere mandar um valor solto, sem escolher cota? Copie o código sem valor e digite o quanto quiser no app.</span>
+        <span class="cota-acao"><span class="sinal">✓</span><span class="cota-rotulo">copiar sem valor</span></span>
       </button>
     </li>
   </ul>
@@ -630,6 +865,29 @@
     <p class="assinatura">Ana &amp; Ivan<small>28 de novembro de 2027</small></p>
   </div>
 </main>
+
+<section class="painel" id="painel" hidden aria-label="Itens do carrinho">
+  <div class="painel-topo">
+    <strong>Seu carrinho</strong>
+    <button class="painel-fechar" id="painel-fechar" type="button" aria-label="Fechar carrinho">&times;</button>
+  </div>
+  <ul class="painel-lista" id="painel-lista"></ul>
+  <div class="painel-rodape">
+    <button class="painel-esvaziar" id="painel-esvaziar" type="button">Esvaziar</button>
+    <p class="painel-total">Total<b id="painel-total">R$ 0</b></p>
+  </div>
+</section>
+
+<div class="barra" id="barra" hidden>
+  <div class="barra-info">
+    <span class="barra-total" id="barra-total">R$ 0</span>
+    <span class="barra-itens" id="barra-itens">0 presentes</span>
+  </div>
+  <div class="barra-acoes">
+    <button class="barra-ver" id="barra-ver" type="button" aria-expanded="false">Ver</button>
+    <button class="barra-copiar" id="barra-copiar" type="button">Copiar código</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -703,45 +961,192 @@
     timer = setTimeout(function(){ toastEl.classList.remove("mostra"); }, 3200);
   }
 
-  var rotuloPrincipal = document.getElementById("botao-principal");
+  var botaoPrincipal = document.getElementById("botao-principal");
   var dicaPrincipal = document.getElementById("dica-principal");
-  var textoPrincipal = rotuloPrincipal.textContent;
+  var textoPrincipal = botaoPrincipal.textContent;
   var dicaOriginal = dicaPrincipal.textContent;
 
-  /* --------- botões de cota e botão principal --------- */
-  document.querySelectorAll("[data-copiar]").forEach(function(botao){
-    botao.addEventListener("click", function(){
-      var valor = botao.getAttribute("data-copiar");
-      copiar(montarPix(valor), function(){
-        if (botao === rotuloPrincipal){
-          rotuloPrincipal.textContent = "✓ Código copiado";
-          rotuloPrincipal.classList.add("feito");
-          dicaPrincipal.textContent = "Abra o app do banco e cole em Pix Copia e Cola.";
-          setTimeout(function(){
-            rotuloPrincipal.textContent = textoPrincipal;
-            rotuloPrincipal.classList.remove("feito");
-            dicaPrincipal.textContent = dicaOriginal;
-          }, 3200);
-          avisar("Código copiado. <b>O app vai pedir o valor.</b>");
-        } else {
-          botao.classList.add("feito");
-          var acao = botao.querySelector(".cota-acao");
-          var antigo = acao.textContent;
-          if (valor){
-            acao.textContent = "✓ copiado · R$ " + Number(valor).toFixed(0);
-            avisar("Código copiado com <b>R$ " + Number(valor).toFixed(2).replace(".", ",") + "</b> já preenchido.");
-          } else {
-            acao.textContent = "✓ copiado · valor livre";
-            avisar("Código copiado. <b>O app vai pedir o valor.</b>");
-          }
-          setTimeout(function(){
-            botao.classList.remove("feito");
-            acao.textContent = antigo;
-          }, 3400);
-        }
-      });
+  botaoPrincipal.addEventListener("click", function(){
+    copiar(montarPix(""), function(){
+      botaoPrincipal.textContent = "✓ Código copiado";
+      botaoPrincipal.classList.add("feito");
+      dicaPrincipal.textContent = "Abra o app do banco e cole em Pix Copia e Cola.";
+      setTimeout(function(){
+        botaoPrincipal.textContent = textoPrincipal;
+        botaoPrincipal.classList.remove("feito");
+        dicaPrincipal.textContent = dicaOriginal;
+      }, 3200);
+      avisar("Código copiado. <b>O app vai pedir o valor.</b>");
     });
   });
+
+  /* --------- carrinho --------- */
+  var MEMORIA = "presentes-ana-ivan";
+  var carrinho = [];
+
+  try {
+    var guardado = localStorage.getItem(MEMORIA);
+    if (guardado) carrinho = JSON.parse(guardado) || [];
+  } catch(e){ carrinho = []; }
+
+  var barra = document.getElementById("barra");
+  var painel = document.getElementById("painel");
+  var listaPainel = document.getElementById("painel-lista");
+  var botaoVer = document.getElementById("barra-ver");
+  var botaoCopiarCarrinho = document.getElementById("barra-copiar");
+
+  function reais(v){
+    return "R$ " + Number(v).toFixed(2).replace(".", ",").replace(",00", "");
+  }
+  function soma(){
+    return carrinho.reduce(function(t, i){ return t + i.valor * i.qtd; }, 0);
+  }
+  function pecas(){
+    return carrinho.reduce(function(t, i){ return t + i.qtd; }, 0);
+  }
+  function salvar(){
+    try { localStorage.setItem(MEMORIA, JSON.stringify(carrinho)); } catch(e){}
+  }
+
+  function abrirPainel(){
+    painel.hidden = false;
+    botaoVer.setAttribute("aria-expanded", "true");
+    botaoVer.textContent = "Fechar";
+  }
+  function fecharPainel(){
+    painel.hidden = true;
+    botaoVer.setAttribute("aria-expanded", "false");
+    botaoVer.textContent = "Ver";
+  }
+
+  function desenharPainel(){
+    listaPainel.innerHTML = "";
+    carrinho.forEach(function(item){
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<span class="painel-item-nome">' + item.nome +
+          '<small>' + reais(item.valor) + ' cada</small></span>' +
+        '<span class="qtd">' +
+          '<button type="button" data-menos="' + item.id + '" aria-label="Tirar um ' + item.nome + '">&minus;</button>' +
+          '<span aria-hidden="true">' + item.qtd + '</span>' +
+          '<button type="button" data-mais="' + item.id + '" aria-label="Adicionar outro ' + item.nome + '">+</button>' +
+        '</span>' +
+        '<span class="painel-item-valor">' + reais(item.valor * item.qtd) + '</span>';
+      listaPainel.appendChild(li);
+    });
+  }
+
+  function desenhar(){
+    var total = pecas();
+    var tem = total > 0;
+
+    barra.hidden = !tem;
+    document.body.classList.toggle("com-carrinho", tem);
+    if (!tem) fecharPainel();
+
+    document.getElementById("barra-total").textContent = reais(soma());
+    document.getElementById("barra-itens").textContent = total === 1 ? "1 presente" : total + " presentes";
+    document.getElementById("painel-total").textContent = reais(soma());
+
+    document.querySelectorAll(".cota[data-id]").forEach(function(botao){
+      var id = botao.getAttribute("data-id");
+      var item = null;
+      for (var i = 0; i < carrinho.length; i++){
+        if (carrinho[i].id === id) item = carrinho[i];
+      }
+      var rotulo = botao.querySelector(".cota-rotulo");
+      var sinal = botao.querySelector(".sinal");
+      if (item){
+        botao.classList.add("no-carrinho");
+        sinal.textContent = "✓";
+        rotulo.textContent = "no carrinho · " + item.qtd + "×";
+      } else {
+        botao.classList.remove("no-carrinho");
+        sinal.textContent = "+";
+        rotulo.textContent = "adicionar";
+      }
+    });
+
+    desenharPainel();
+    salvar();
+  }
+
+  function alterar(id, delta){
+    for (var i = 0; i < carrinho.length; i++){
+      if (carrinho[i].id === id){
+        carrinho[i].qtd += delta;
+        if (carrinho[i].qtd <= 0) carrinho.splice(i, 1);
+        break;
+      }
+    }
+    desenhar();
+  }
+
+  function adicionar(botao){
+    var id = botao.getAttribute("data-id");
+    var nome = botao.getAttribute("data-nome");
+    var valor = Number(botao.getAttribute("data-valor"));
+    var achou = false;
+    for (var i = 0; i < carrinho.length; i++){
+      if (carrinho[i].id === id){ carrinho[i].qtd++; achou = true; break; }
+    }
+    if (!achou) carrinho.push({ id: id, nome: nome, valor: valor, qtd: 1 });
+    desenhar();
+    avisar("<b>" + nome + "</b> no carrinho.");
+  }
+
+  document.querySelectorAll(".cota").forEach(function(botao){
+    botao.addEventListener("click", function(){
+      if (botao.hasAttribute("data-livre")){
+        copiar(montarPix(""), function(){
+          var sinal = botao.querySelector(".sinal");
+          var rotulo = botao.querySelector(".cota-rotulo");
+          sinal.textContent = "✓";
+          rotulo.textContent = "copiado · valor livre";
+          setTimeout(function(){
+            sinal.textContent = "✓";
+            rotulo.textContent = "copiar sem valor";
+          }, 3000);
+          avisar("Código copiado. <b>O app vai pedir o valor.</b>");
+        });
+        return;
+      }
+      adicionar(botao);
+    });
+  });
+
+  listaPainel.addEventListener("click", function(ev){
+    var b = ev.target.closest("button");
+    if (!b) return;
+    if (b.hasAttribute("data-mais")) alterar(b.getAttribute("data-mais"), 1);
+    if (b.hasAttribute("data-menos")) alterar(b.getAttribute("data-menos"), -1);
+  });
+
+  botaoVer.addEventListener("click", function(){
+    if (painel.hidden) abrirPainel(); else fecharPainel();
+  });
+  document.getElementById("painel-fechar").addEventListener("click", fecharPainel);
+  document.getElementById("painel-esvaziar").addEventListener("click", function(){
+    carrinho = [];
+    desenhar();
+    avisar("Carrinho esvaziado.");
+  });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && !painel.hidden) fecharPainel();
+  });
+
+  botaoCopiarCarrinho.addEventListener("click", function(){
+    var total = soma();
+    if (!total) return;
+    copiar(montarPix(total), function(){
+      var antigo = botaoCopiarCarrinho.textContent;
+      botaoCopiarCarrinho.textContent = "✓ Copiado";
+      setTimeout(function(){ botaoCopiarCarrinho.textContent = antigo; }, 3000);
+      avisar("Código copiado com <b>" + reais(total) + "</b>. Confira no app antes de confirmar.");
+    });
+  });
+
+  desenhar();
 
   /* --------- copiar só a chave --------- */
   var botaoChave = document.getElementById("botao-chave");
