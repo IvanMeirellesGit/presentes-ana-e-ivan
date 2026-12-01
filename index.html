@@ -97,7 +97,7 @@
     display:block;
     width:100%;
     height:auto;
-    aspect-ratio:900/1093;
+    aspect-ratio:1;
     object-fit:cover;
     border-radius:50%;
     border:2px solid var(--dourado);
@@ -792,7 +792,7 @@
 
   <div class="topo">
     <div class="retrato">
-      <img src="foto-casal.jpg" width="900" height="1093" alt="Ana e Ivan abraçados, à noite, em frente a uma árvore de Natal iluminada">
+      <img src="foto-casal.jpg" width="800" height="800" alt="Ivan beijando o rosto da Ana, que mostra o anel de noivado">
     </div>
 
     <h1 class="nomes">Ana &amp; Ivan</h1>
@@ -828,7 +828,7 @@
 
   <div class="divisor"><span>Cotas divertidas</span></div>
   <h2>Escolha o seu mimo</h2>
-  <p class="subtitulo">São 50 cotas absurdas, com valor de brincadeira. Toque nas que quiser — o carrinho soma tudo e vira um Pix só.</p>
+  <p class="subtitulo">São <span id="total-cotas">50</span> cotas absurdas, com valor de brincadeira. Toque nas que quiser — o carrinho soma tudo e vira um Pix só.</p>
 
   <ul class="cotas" id="cotas"></ul>
 
@@ -1016,6 +1016,7 @@
     { i: 27, v: 190, t: "Massagem para o noivo relaxar", s: "antes de ver a fatura" },
     { i: 9, v: 200, t: "Fundo \"comprem algo útil antes da besteira\"" },
     { i: 15, v: 200, t: "Patrocínio oficial da lua de mel econômica", s: "mas com muito amor" },
+    { i: 51, v: 220, t: "Mensalidade da academia dos noivos", s: "para queimar as calorias da comida do casamento" },
     { i: 5, v: 230, t: "Patrocínio para a noiva não gastar tudo em plantinhas" },
     { i: 32, v: 250, t: "Para a noiva não adotar mais um bicho", s: "só porque ele fez carinha" },
     { i: 45, v: 320, t: "O primeiro perrengue turístico oficial do casal" },
@@ -1030,7 +1031,7 @@
   ];
 
   /* números de cota que já têm foto em cotas/. Gere com scripts/preparar-cotas.py */
-  var COM_FOTO = [5, 15, 28, 29];
+  var COM_FOTO = [2, 5, 7, 11, 15, 28, 29, 51];
 
   function arquivoFoto(n){
     return "cotas/" + ("0" + n).slice(-2) + ".webp";
@@ -1038,6 +1039,7 @@
 
   function montarCotas(){
     var pedaco = document.createDocumentFragment();
+    document.getElementById("total-cotas").textContent = COTAS.length;
     COTAS.forEach(function(c){
       var li = document.createElement("li");
       var botao = document.createElement("button");
