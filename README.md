@@ -35,7 +35,7 @@ Para os memes é o mesmo, com outra pasta e outra regra de enquadramento:
 python3 scripts/preparar-cotas.py --memes
 ```
 
-Lê de `assets/memes-candidatos/`. Foto de pessoa é recortada para preencher o card; meme é centralizado sobre o creme do card, porque metade dos templates é alta ou larga demais e o recorte cortaria a piada. Hoje 35 das 51 cotas têm imagem: 27 são memes e 8 vieram de `assets/cotas-bruto/` (02, 05, 07, 11, 15, 28, 29 e 51).
+Lê de `assets/memes-candidatos/`. Foto de pessoa é recortada para preencher o card; meme é centralizado sobre o creme do card, porque metade dos templates é alta ou larga demais e o recorte cortaria a piada. As 51 cotas têm imagem: 43 são memes e 8 vieram de `assets/cotas-bruto/` (02, 05, 07, 11, 15, 28, 29 e 51).
 
 ## Como o Pix funciona aqui
 
