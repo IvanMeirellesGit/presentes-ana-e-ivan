@@ -27,7 +27,15 @@ Para adicionar fotos: jogue as imagens em `assets/cotas-bruto/` (nome começa co
 python3 scripts/preparar-cotas.py
 ```
 
-O script recorta em quadrado, reduz para 480×480, converte para webp, salva em `site/cotas/` e atualiza a lista `COM_FOTO`.
+O script recorta em quadrado, reduz para 480×480, converte para webp, salva em `site/cotas/` e soma o número à lista `COM_FOTO`.
+
+Para os memes é o mesmo, com outra pasta e outra regra de enquadramento:
+
+```
+python3 scripts/preparar-cotas.py --memes
+```
+
+Lê de `assets/memes-candidatos/`. Foto de pessoa é recortada para preencher o card; meme é centralizado sobre o creme do card, porque metade dos templates é alta ou larga demais e o recorte cortaria a piada. Hoje 35 das 51 cotas têm imagem: 4 fotos, 27 memes e 4 vindas dos prints originais (02, 05, 07, 11, 15, 28, 29 e 51 no total).
 
 ## Como o Pix funciona aqui
 

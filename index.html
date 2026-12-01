@@ -317,8 +317,10 @@
     aspect-ratio:1;
     overflow:hidden;
     border-radius:1px;
-    background:
-      radial-gradient(80% 80% at 50% 40%, #FFFBEF 0%, #F1E7CF 100%);
+    background:#FFFDF6;
+  }
+  .cota-foto:not(.tem-foto){
+    background:radial-gradient(80% 80% at 50% 40%, #FFFBEF 0%, #F1E7CF 100%);
   }
   .cota-foto img{
     position:absolute;
@@ -1031,7 +1033,7 @@
   ];
 
   /* números de cota que já têm foto em cotas/. Gere com scripts/preparar-cotas.py */
-  var COM_FOTO = [2, 5, 7, 11, 15, 28, 29, 51];
+  var COM_FOTO = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 16, 18, 19, 21, 22, 25, 26, 28, 29, 31, 32, 33, 34, 35, 37, 38, 41, 43, 44, 45, 48, 51];
 
   function arquivoFoto(n){
     return "cotas/" + ("0" + n).slice(-2) + ".webp";
