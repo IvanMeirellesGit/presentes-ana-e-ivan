@@ -289,13 +289,13 @@
   .cotas{
     display:grid;
     gap:10px;
-    grid-template-columns:1fr;
+    grid-template-columns:1fr 1fr;
     margin:0;
     padding:0;
     list-style:none;
   }
-  @media (min-width:520px){
-    .cotas{ grid-template-columns:1fr 1fr; }
+  @media (min-width:560px){
+    .cotas{ grid-template-columns:repeat(3,1fr); }
     .cotas li.larga{ grid-column:1 / -1; }
   }
 
@@ -304,13 +304,12 @@
     height:100%;
     display:flex;
     flex-direction:column;
-    gap:5px;
     text-align:left;
     font-family:inherit;
     background:#FFFDF6;
     border:1px solid rgba(198,162,76,.5);
     border-radius:2px;
-    padding:13px 15px 12px;
+    padding:7px 7px 10px;
     cursor:pointer;
     color:var(--tinta);
     box-shadow:0 1px 0 rgba(42,36,28,.05);
@@ -324,63 +323,120 @@
   }
   .cota:active{ transform:translateY(0); }
 
-  .cota-topo{
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    gap:10px;
-  }
-  .cota-nome{
-    font-size:1.06rem;
-    font-weight:600;
-    line-height:1.2;
-    color:var(--vinho);
-  }
-  .cota-valor{
-    flex:none;
-    font-size:.92rem;
-    font-weight:600;
-    letter-spacing:.02em;
-    color:#8A6A21;
-    font-variant-numeric:tabular-nums;
-  }
-  .cota-desc{
-    font-size:.87rem;
-    line-height:1.4;
-    color:var(--tinta-suave);
-    font-style:italic;
-  }
-  .cota-acao{
-    margin-top:auto;
-    padding-top:6px;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:.66rem;
-    letter-spacing:.2em;
-    text-transform:uppercase;
-    color:rgba(94,27,47,.68);
-  }
-  .cota-acao .sinal{
+  .cota-foto{
+    position:relative;
     display:grid;
     place-items:center;
-    width:17px;
-    height:17px;
-    border:1px solid currentColor;
-    border-radius:50%;
-    font-family:system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    font-size:.8rem;
-    font-weight:500;
-    letter-spacing:0;
+    aspect-ratio:1;
+    overflow:hidden;
+    border-radius:1px;
+    background:
+      radial-gradient(80% 80% at 50% 40%, #FFFBEF 0%, #F1E7CF 100%);
+  }
+  .cota-foto img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .cota-foto.tem-foto img{ opacity:1; }
+
+  .cota-marca{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:1.02rem;
+    letter-spacing:.34em;
+    text-transform:uppercase;
     line-height:1;
-    flex:none;
-    transform:translateY(-1px);
+    color:rgba(198,162,76,.62);
+    text-indent:.34em;
+    user-select:none;
+  }
+  .cota-foto.tem-foto .cota-marca{ display:none; }
+
+  .cota-selo{
+    position:absolute;
+    right:5px;
+    bottom:5px;
+    display:grid;
+    place-items:center;
+    min-width:21px;
+    height:21px;
+    padding:0 4px;
+    border-radius:11px;
+    background:rgba(251,247,236,.94);
+    border:1px solid var(--dourado);
+    color:var(--vinho);
+    font-family:system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size:.76rem;
+    font-weight:600;
+    line-height:1;
+    box-shadow:0 2px 6px rgba(42,36,28,.18);
+  }
+  .cota.no-carrinho .cota-selo{
+    background:var(--vinho);
+    border-color:var(--dourado-claro);
+    color:var(--creme);
+  }
+
+  .cota-nome{
+    display:block;
+    margin-top:8px;
+    font-size:.93rem;
+    font-weight:600;
+    line-height:1.22;
+    color:var(--vinho);
+    padding:0 3px;
+  }
+  .cota-sub{
+    display:block;
+    margin-top:2px;
+    font-size:.82rem;
+    line-height:1.3;
+    color:var(--tinta-suave);
+    font-style:italic;
+    padding:0 3px;
   }
   .cota.no-carrinho{
     border-color:#3E5730;
     background:#F5F7EE;
   }
-  .cota.no-carrinho .cota-acao{ color:#3E5730; }
+  .cota.no-carrinho .cota-nome{ color:#33511F; }
+
+  .livre{
+    width:100%;
+    margin-top:12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    text-align:left;
+    font-family:inherit;
+    background:var(--creme);
+    border:1px solid rgba(198,162,76,.55);
+    border-radius:2px;
+    padding:13px 15px;
+    cursor:pointer;
+    color:var(--tinta);
+    transition:background .16s ease, border-color .16s ease;
+  }
+  .livre:hover{ background:#F7EFDB; border-color:var(--dourado); }
+  .livre-texto{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .livre-titulo{ font-size:1rem; font-weight:600; color:var(--vinho); }
+  .livre-sub{ font-size:.84rem; line-height:1.35; color:var(--tinta-suave); font-style:italic; }
+  .livre-acao{
+    flex:none;
+    font-size:.68rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--vinho);
+    border:1px solid rgba(94,27,47,.35);
+    border-radius:2px;
+    padding:8px 11px;
+    background:#FFFDF6;
+  }
 
   /* ---- barra do carrinho ---- */
   :root{ --barra-h:84px; }
@@ -781,90 +837,17 @@
 
   <div class="divisor"><span>Cotas divertidas</span></div>
   <h2>Escolha o seu mimo</h2>
-  <p class="subtitulo">Sem quantidade limitada: pode repetir, e quantas pessoas quiserem podem escolher a mesma cota. Vá juntando no carrinho e pague tudo num Pix só.</p>
+  <p class="subtitulo">São 50 cotas absurdas, sem preço definido. Toque nas que quiser brincar de dar — nenhuma esgota e pode repetir.</p>
 
-  <ul class="cotas">
-    <li>
-      <button class="cota" type="button" data-id="cafe" data-nome="Café da manhã preguiçoso" data-valor="50">
-        <span class="cota-topo">
-          <span class="cota-nome">Café da manhã preguiçoso</span>
-          <span class="cota-valor">R$ 50</span>
-        </span>
-        <span class="cota-desc">Café na cama, sem pressa e sem despertador.</span>
-        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
-      </button>
-    </li>
-    <li>
-      <button class="cota" type="button" data-id="perrengue" data-nome="Cota do perrengue pós-festa" data-valor="70">
-        <span class="cota-topo">
-          <span class="cota-nome">Cota do perrengue pós-festa</span>
-          <span class="cota-valor">R$ 70</span>
-        </span>
-        <span class="cota-desc">Para o dia seguinte, quando ninguém quer levantar.</span>
-        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
-      </button>
-    </li>
-    <li>
-      <button class="cota" type="button" data-id="drinks" data-nome="Rodada de drinks na festa" data-valor="80">
-        <span class="cota-topo">
-          <span class="cota-nome">Rodada de drinks na festa</span>
-          <span class="cota-valor">R$ 80</span>
-        </span>
-        <span class="cota-desc">Um brinde a mais para a nossa saúde.</span>
-        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
-      </button>
-    </li>
-    <li>
-      <button class="cota" type="button" data-id="jantar" data-nome="Jantar à luz de vela" data-valor="150">
-        <span class="cota-topo">
-          <span class="cota-nome">Jantar à luz de vela</span>
-          <span class="cota-valor">R$ 150</span>
-        </span>
-        <span class="cota-desc">Uma mesa para dois, com direito a sobremesa.</span>
-        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
-      </button>
-    </li>
-    <li>
-      <button class="cota" type="button" data-id="barco" data-nome="Passeio de barco" data-valor="200">
-        <span class="cota-topo">
-          <span class="cota-nome">Passeio de barco</span>
-          <span class="cota-valor">R$ 200</span>
-        </span>
-        <span class="cota-desc">Mar, sol e nenhuma obrigação marcada.</span>
-        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
-      </button>
-    </li>
-    <li>
-      <button class="cota" type="button" data-id="diaria" data-nome="Diária com vista" data-valor="300">
-        <span class="cota-topo">
-          <span class="cota-nome">Diária com vista</span>
-          <span class="cota-valor">R$ 300</span>
-        </span>
-        <span class="cota-desc">Um dia inteiro acordando tarde, de frente para o mar.</span>
-        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
-      </button>
-    </li>
-    <li>
-      <button class="cota" type="button" data-id="upgrade" data-nome="Upgrade na passagem" data-valor="500">
-        <span class="cota-topo">
-          <span class="cota-nome">Upgrade na passagem</span>
-          <span class="cota-valor">R$ 500</span>
-        </span>
-        <span class="cota-desc">Chegar na lua de mel descansados e com champanhe.</span>
-        <span class="cota-acao"><span class="sinal">+</span><span class="cota-rotulo">adicionar</span></span>
-      </button>
-    </li>
-    <li class="larga">
-      <button class="cota" type="button" data-livre="1">
-        <span class="cota-topo">
-          <span class="cota-nome">Valor livre</span>
-          <span class="cota-valor">você escolhe</span>
-        </span>
-        <span class="cota-desc">Prefere mandar um valor solto, sem escolher cota? Copie o código sem valor e digite o quanto quiser no app.</span>
-        <span class="cota-acao"><span class="sinal">✓</span><span class="cota-rotulo">copiar sem valor</span></span>
-      </button>
-    </li>
-  </ul>
+  <ul class="cotas" id="cotas"></ul>
+
+  <button class="livre" type="button" data-livre="1">
+    <span class="livre-texto">
+      <span class="livre-titulo">Prefere mandar um valor solto?</span>
+      <span class="livre-sub">Copie o código sem valor e digite no app o quanto quiser.</span>
+    </span>
+    <span class="livre-acao" id="livre-acao">Copiar</span>
+  </button>
 
   <div class="divisor"><span>Confira antes de enviar</span></div>
 
@@ -998,8 +981,106 @@
     });
   });
 
+  /* --------- as 50 cotas ---------
+     v = valor sugerido em reais. 0 = sem valor (a pessoa digita no app).
+     A foto de cada cota é cotas/NN.webp, com o número da lista.
+     Sem arquivo, o card mostra o monograma e não quebra. */
+  var COTAS = [
+    { i: 1,  t: "Ajuda para o noivo não esquecer o próprio nome", s: "na hora do sim" },
+    { i: 2,  t: "Fundo emergencial para a noiva não surtar", s: "com os detalhes de última hora" },
+    { i: 3,  t: "1 mês de comida que a gente não precisa cozinhar", s: "depois da festa" },
+    { i: 4,  t: "Uma coisa que a gente nem sabia que precisava", s: "para ter na casa" },
+    { i: 5,  t: "Patrocínio para a noiva não gastar tudo em plantinhas" },
+    { i: 6,  t: "Vale-massagem para recuperar as costas", s: "depois da correria" },
+    { i: 7,  t: "Para o noivo manter o cabelo na régua", s: "pelo próximo semestre" },
+    { i: 8,  t: "Taxa de arrependimento zero", s: "ou quase zero" },
+    { i: 9,  t: "Fundo \"comprem algo útil antes da besteira\"" },
+    { i: 10, t: "1 noite de sono ininterrupto", s: "sem garantia de entrega" },
+    { i: 11, t: "Um \"você estava certo\" sem o noivo entrar em choque" },
+    { i: 12, t: "Vale-cafeína para sobreviver à rotina de casados" },
+    { i: 13, t: "Fundo \"a reforma nunca acaba, a esperança sim\"" },
+    { i: 14, t: "Mais uma lembrancinha que ninguém pediu" },
+    { i: 15, t: "Patrocínio oficial da lua de mel econômica", s: "mas com muito amor" },
+    { i: 16, t: "Fundo \"não vamos discutir hoje por bobagem\"" },
+    { i: 17, t: "1 ano de paciência extra", s: "para o trânsito e os boletos" },
+    { i: 18, t: "Ajuda para o noivo lembrar onde deixou a chave" },
+    { i: 19, t: "Kit sobrevivência pós-festa", s: "água, remédio e paz" },
+    { i: 20, t: "Encher a geladeira no primeiro mês de casados" },
+    { i: 21, t: "Vale-brinde à distância", s: "porque o dinheiro vai direto no Pix" },
+    { i: 22, t: "Alguma coisa chique que parece cara", s: "mas foi achado" },
+    { i: 23, t: "Mais um caderninho que vai ficar cheio de anotações" },
+    { i: 24, t: "Para o noivo não virar estátua nas fotos" },
+    { i: 25, t: "O final feliz sem precisar vender nenhum rim" },
+    { i: 26, t: "A fatura do cartão depois da festa" },
+    { i: 27, t: "Massagem para o noivo relaxar", s: "antes de ver a fatura" },
+    { i: 28, t: "Primeiro lugar na fila do buffet", s: "moral garantida" },
+    { i: 29, t: "Aposentadoria dos noivos" },
+    { i: 30, t: "Só pra não dizer que não dei nada" },
+    { i: 31, t: "Fundo \"tirar o frango do congelador a tempo\"" },
+    { i: 32, t: "Para a noiva não adotar mais um bicho", s: "só porque ele fez carinha" },
+    { i: 33, t: "Para o noivo não perder a paciência", s: "montando móvel sem manual" },
+    { i: 34, t: "Vale-lanche da madrugada", s: "quando bate a fome existencial" },
+    { i: 35, t: "Algo que combina com a decoração", s: "e ninguém sabe explicar por quê" },
+    { i: 36, t: "Para o noivo não ficar com cara de paisagem", s: "nas conversas longas" },
+    { i: 37, t: "Mais uma caneca que \"estava em promoção\"" },
+    { i: 38, t: "Fundo \"quem limpa o quê hoje sem ninguém bufar\"" },
+    { i: 39, t: "1 semana de paz com o celular no silencioso" },
+    { i: 40, t: "O imposto invisível de morar junto" },
+    { i: 41, t: "Salva-vidas para quando o delivery atrasar" },
+    { i: 42, t: "Para o noivo não esquecer o aniversário", s: "de namoro e de casamento" },
+    { i: 43, t: "Vale-sorvete para adoçar um dia ruim" },
+    { i: 44, t: "Para a noiva terminar a listinha antiga", s: "antes de fazer uma nova" },
+    { i: 45, t: "O primeiro perrengue turístico oficial do casal" },
+    { i: 46, t: "Coisas óbvias que a gente esquece na pressa" },
+    { i: 47, t: "Para o noivo manter o bom humor", s: "quando a internet cair" },
+    { i: 48, t: "Para a noiva não comprar mais uma vela", s: "incenso ou coisa cheirosa" },
+    { i: 49, t: "Fundo \"Deus tocou no meu coração\"", s: "e eu resolvi caprichar" },
+    { i: 50, t: "Dei o melhor presente", s: "e agora posso me gabar no grupo" }
+  ];
+
+  /* números de cota que já têm foto em cotas/. Gere com scripts/preparar-cotas.py */
+  var COM_FOTO = [5, 15, 28, 29];
+
+  function arquivoFoto(n){
+    return "cotas/" + ("0" + n).slice(-2) + ".webp";
+  }
+
+  function montarCotas(){
+    var pedaco = document.createDocumentFragment();
+    COTAS.forEach(function(c){
+      var li = document.createElement("li");
+      var botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "cota";
+      botao.setAttribute("data-id", "c" + c.i);
+      botao.setAttribute("data-nome", c.t);
+      botao.setAttribute("data-valor", c.v || 0);
+
+      var temFoto = COM_FOTO.indexOf(c.i) !== -1;
+      botao.innerHTML =
+        '<span class="cota-foto">' +
+          '<span class="cota-marca" aria-hidden="true">A &amp; I</span>' +
+          (temFoto ? '<img alt="" width="480" height="480" loading="lazy" decoding="async" src="' + arquivoFoto(c.i) + '">' : '') +
+          '<span class="cota-selo" aria-hidden="true">+</span>' +
+        '</span>' +
+        '<span class="cota-nome">' + c.t + '</span>' +
+        (c.s ? '<span class="cota-sub">' + c.s + '</span>' : '');
+
+      if (temFoto){
+        var foto = botao.querySelector(".cota-foto");
+        var img = botao.querySelector("img");
+        img.addEventListener("load", function(){ foto.classList.add("tem-foto"); });
+        img.addEventListener("error", function(){ img.remove(); });
+      }
+
+      li.appendChild(botao);
+      pedaco.appendChild(li);
+    });
+    gradeCotas.appendChild(pedaco);
+  }
+
   /* --------- carrinho --------- */
-  var MEMORIA = "presentes-ana-ivan";
+  var MEMORIA = "presentes-ana-ivan-carrinho";
   var carrinho = [];
 
   try {
@@ -1012,6 +1093,7 @@
   var listaPainel = document.getElementById("painel-lista");
   var botaoVer = document.getElementById("barra-ver");
   var botaoCopiarCarrinho = document.getElementById("barra-copiar");
+  var gradeCotas = document.getElementById("cotas");
 
   function reais(v){
     return "R$ " + Number(v).toFixed(2).replace(".", ",").replace(",00", "");
@@ -1022,6 +1104,12 @@
   function pecas(){
     return carrinho.reduce(function(t, i){ return t + i.qtd; }, 0);
   }
+  function tudoComValor(){
+    for (var i = 0; i < carrinho.length; i++){
+      if (!carrinho[i].valor) return false;
+    }
+    return carrinho.length > 0;
+  }
   function salvar(){
     try { localStorage.setItem(MEMORIA, JSON.stringify(carrinho)); } catch(e){}
   }
@@ -1030,6 +1118,8 @@
     painel.hidden = false;
     botaoVer.setAttribute("aria-expanded", "true");
     botaoVer.textContent = "Fechar";
+    clearTimeout(timer);
+    toastEl.classList.remove("mostra");
   }
   function fecharPainel(){
     painel.hidden = true;
@@ -1040,16 +1130,18 @@
   function desenharPainel(){
     listaPainel.innerHTML = "";
     carrinho.forEach(function(item){
+      var preco = item.valor ? reais(item.valor) + " cada" : "valor livre";
+      var parcial = item.valor ? reais(item.valor * item.qtd) : "";
       var li = document.createElement("li");
       li.innerHTML =
         '<span class="painel-item-nome">' + item.nome +
-          '<small>' + reais(item.valor) + ' cada</small></span>' +
+          '<small>' + preco + '</small></span>' +
         '<span class="qtd">' +
           '<button type="button" data-menos="' + item.id + '" aria-label="Tirar um ' + item.nome + '">&minus;</button>' +
           '<span aria-hidden="true">' + item.qtd + '</span>' +
           '<button type="button" data-mais="' + item.id + '" aria-label="Adicionar outro ' + item.nome + '">+</button>' +
         '</span>' +
-        '<span class="painel-item-valor">' + reais(item.valor * item.qtd) + '</span>';
+        '<span class="painel-item-valor">' + parcial + '</span>';
       listaPainel.appendChild(li);
     });
   }
@@ -1057,34 +1149,41 @@
   function desenhar(){
     var total = pecas();
     var tem = total > 0;
+    var valor = soma();
 
     barra.classList.toggle("vazia", !tem);
     botaoVer.hidden = !tem;
     botaoCopiarCarrinho.disabled = !tem;
     if (!tem) fecharPainel();
 
-    document.getElementById("barra-total").textContent = tem ? reais(soma()) : "Carrinho vazio";
-    document.getElementById("barra-itens").textContent = !tem
-      ? "toque numa cota"
-      : (total === 1 ? "1 presente" : total + " presentes");
-    document.getElementById("painel-total").textContent = reais(soma());
+    var grande, pequeno;
+    if (!tem){
+      grande = "Carrinho vazio";
+      pequeno = "toque numa cota";
+    } else if (valor > 0){
+      grande = reais(valor);
+      pequeno = total === 1 ? "1 presente" : total + " presentes";
+    } else {
+      grande = total === 1 ? "1 mimo" : total + " mimos";
+      pequeno = "valor livre";
+    }
+    document.getElementById("barra-total").textContent = grande;
+    document.getElementById("barra-itens").textContent = pequeno;
+    document.getElementById("painel-total").textContent = valor > 0 ? reais(valor) : "valor livre";
 
-    document.querySelectorAll(".cota[data-id]").forEach(function(botao){
+    gradeCotas.querySelectorAll(".cota").forEach(function(botao){
       var id = botao.getAttribute("data-id");
       var item = null;
       for (var i = 0; i < carrinho.length; i++){
         if (carrinho[i].id === id) item = carrinho[i];
       }
-      var rotulo = botao.querySelector(".cota-rotulo");
-      var sinal = botao.querySelector(".sinal");
+      var selo = botao.querySelector(".cota-selo");
       if (item){
         botao.classList.add("no-carrinho");
-        sinal.textContent = "✓";
-        rotulo.textContent = "no carrinho · " + item.qtd + "×";
+        selo.textContent = item.qtd;
       } else {
         botao.classList.remove("no-carrinho");
-        sinal.textContent = "+";
-        rotulo.textContent = "adicionar";
+        selo.textContent = "+";
       }
     });
 
@@ -1106,7 +1205,7 @@
   function adicionar(botao){
     var id = botao.getAttribute("data-id");
     var nome = botao.getAttribute("data-nome");
-    var valor = Number(botao.getAttribute("data-valor"));
+    var valor = Number(botao.getAttribute("data-valor")) || 0;
     var achou = false;
     for (var i = 0; i < carrinho.length; i++){
       if (carrinho[i].id === id){ carrinho[i].qtd++; achou = true; break; }
@@ -1116,23 +1215,18 @@
     avisar("<b>" + nome + "</b> no carrinho.");
   }
 
-  document.querySelectorAll(".cota").forEach(function(botao){
-    botao.addEventListener("click", function(){
-      if (botao.hasAttribute("data-livre")){
-        copiar(montarPix(""), function(){
-          var sinal = botao.querySelector(".sinal");
-          var rotulo = botao.querySelector(".cota-rotulo");
-          sinal.textContent = "✓";
-          rotulo.textContent = "copiado · valor livre";
-          setTimeout(function(){
-            sinal.textContent = "✓";
-            rotulo.textContent = "copiar sem valor";
-          }, 3000);
-          avisar("Código copiado. <b>O app vai pedir o valor.</b>");
-        });
-        return;
-      }
-      adicionar(botao);
+  gradeCotas.addEventListener("click", function(ev){
+    var botao = ev.target.closest(".cota");
+    if (botao) adicionar(botao);
+  });
+
+  document.querySelector(".livre").addEventListener("click", function(){
+    var botao = this;
+    var acao = document.getElementById("livre-acao");
+    copiar(montarPix(""), function(){
+      acao.textContent = "✓ copiado";
+      setTimeout(function(){ acao.textContent = "Copiar"; }, 3000);
+      avisar("Código copiado. <b>O app vai pedir o valor.</b>");
     });
   });
 
@@ -1157,16 +1251,19 @@
   });
 
   botaoCopiarCarrinho.addEventListener("click", function(){
-    var total = soma();
-    if (!total) return;
-    copiar(montarPix(total), function(){
+    if (!carrinho.length) return;
+    var comValor = tudoComValor();
+    copiar(montarPix(comValor ? soma() : ""), function(){
       var antigo = botaoCopiarCarrinho.textContent;
       botaoCopiarCarrinho.textContent = "✓ Copiado";
       setTimeout(function(){ botaoCopiarCarrinho.textContent = antigo; }, 3000);
-      avisar("Código copiado com <b>" + reais(total) + "</b>. Confira no app antes de confirmar.");
+      avisar(comValor
+        ? "Código copiado com <b>" + reais(soma()) + "</b>. Confira no app antes de confirmar."
+        : "Código copiado. <b>Digite o valor que quiser no app.</b>");
     });
   });
 
+  montarCotas();
   desenhar();
 
   /* --------- copiar só a chave --------- */
