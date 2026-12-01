@@ -52,20 +52,7 @@
     overflow-x:hidden;
   }
 
-  /* ornamento floral, repetindo o convite */
-  body::before,
-  body::after{
-    content:"";
-    position:fixed;
-    width:min(23vw,230px);
-    aspect-ratio:1;
-    background:url("ornamento-rosa.webp") center/contain no-repeat;
-    opacity:.5;
-    pointer-events:none;
-    z-index:0;
-  }
-  body::before{ top:-46px; left:-56px; }
-  body::after{ bottom:-56px; right:-62px; transform:rotate(180deg); }
+  /* fundo verde do convite, sem estampa */
 
   .cartao{
     position:relative;
@@ -797,12 +784,6 @@
 
   @media (prefers-reduced-motion:reduce){
     *{ transition-duration:.001ms !important; animation-duration:.001ms !important; }
-  }
-
-  @media (max-width:520px){
-    body::before, body::after{ opacity:.5; }
-    body::before{ top:-140px; left:-150px; }
-    body::after{ bottom:-150px; right:-160px; }
   }
 </style>
 </head>

@@ -1,7 +1,7 @@
 # Presentes · Ana & Ivan
 
 Página única do Pix dos noivos, feita para ficar no botão de presentes do convite.
-Estética puxada do convite impresso: verde-folhagem, rosas vinho, dourado e creme.
+Estética puxada do convite impresso: fundo verde, cartão creme, detalhes em vinho e dourado.
 
 ## Arquivos
 
@@ -10,7 +10,6 @@ Estética puxada do convite impresso: verde-folhagem, rosas vinho, dourado e cre
 | `index.html` | Página inteira: HTML, CSS e JavaScript, sem build e sem framework |
 | `foto-casal.jpg` | Foto do cabeçalho, 900×1093, comprimida |
 | `qrcode-pix.png` | QR Code estático do Pix, sem valor, gerado do Copia e Cola |
-| `ornamento-rosa.webp` | Rosa recortada do convite impresso, usada no fundo |
 | `cotas/NN.webp` | Foto de cada cota, 480×480, uma por número da lista |
 
 ## As 50 cotas
