@@ -54,6 +54,19 @@ No topo do `<script>`:
 - `CONVITE_URL`: link de volta para o convite ou formulário de presença. Vazio esconde o link.
 - `PIX_BASE`: o código Copia e Cola do banco. Trocou de chave? Gere um código novo no app e substitua aqui.
 
+## Páginas que sobem por bloco
+
+O site é dividido em `<section class="tela">`: capa, Pix e fecho. Com `scroll-snap-type: y proximity`
+no `html`, cada uma ocupa a altura da tela (`100svh` menos a barra do carrinho) e o conteúdo é
+centralizado — ao rolar, o bloco inteiro sobe, como troca de página.
+
+A lista das 51 cotas **não** é bloco de página: ela tem 7 mil pixels e cabeçaria o gesto. Nela o
+scroll é livre, e o snap só acontece no título, para o bloco entrar alinhado.
+
+Atenção em dois pontos: `scroll-snap-type: mandatory` quebra a lista (prende a rolagem no primeiro
+ponto) e gestos muito rápidos em sequência podem ser ignorados enquanto o anterior acomoda — por
+isso é `proximity`, e não `mandatory`.
+
 ## Movimento
 
 Uma personalidade só, suave: `cubic-bezier(.4,0,.2,1)`, em três durações declaradas no `:root`.

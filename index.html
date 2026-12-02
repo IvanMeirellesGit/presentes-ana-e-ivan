@@ -293,6 +293,24 @@
     max-width:32ch;
   }
 
+  /* ---- páginas: o bloco sobe inteiro ---- */
+  html{ scroll-snap-type:y proximity; }
+
+  .tela{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-height:calc(100vh - 78px);
+    min-height:calc(100svh - 78px);
+    scroll-snap-align:start;
+  }
+  .tela-lista{
+    min-height:0;
+    scroll-snap-align:none;
+  }
+  .tela-fim{ min-height:0; }
+  .tela-fim{ display:block; }
+
   /* ---- cotas ---- */
   .cotas{
     display:grid;
@@ -485,6 +503,11 @@
     box-shadow:0 -16px 32px -18px rgba(0,0,0,.7);
     transition:background .2s ease;
   }
+  .barra.sobe{ animation:sobe-barra var(--dur-entrada) var(--ease); }
+  @keyframes sobe-barra{
+    from{ transform:translate(-50%, 16px); }
+    to{ transform:translate(-50%, 0); }
+  }
   .barra.vazia{
     background:linear-gradient(180deg, #FBF7EC 0%, #F1E7CF 100%);
     border-top:1px solid rgba(198,162,76,.55);
@@ -618,6 +641,15 @@
     padding:8px 0;
     border-bottom:1px dashed rgba(198,162,76,.3);
     font-size:.95rem;
+    overflow:hidden;
+    transition:height var(--dur-estado) var(--ease), opacity var(--dur-estado) var(--ease), transform var(--dur-estado) var(--ease), padding var(--dur-estado) var(--ease);
+  }
+  .painel-lista li.saindo{
+    opacity:0;
+    transform:translateX(-10px);
+    padding-top:0;
+    padding-bottom:0;
+    border-bottom-color:transparent;
   }
   .painel-lista li:last-child{ border-bottom:0; }
   .painel-item-nome{
@@ -827,6 +859,7 @@
 <body>
 <main class="cartao">
 
+  <section class="tela tela-capa">
   <div class="topo">
     <div class="retrato">
       <img src="foto-casal.jpg" width="800" height="800" alt="Ivan beijando o rosto da Ana, que mostra o anel de noivado">
@@ -840,7 +873,9 @@
       Mas se quiser nos mimar, <em>deixamos aqui o caminho</em>.
     </p>
   </div>
+  </section>
 
+  <section class="tela tela-pix">
   <div class="divisor"><span>Pix dos noivos</span></div>
 
   <button class="principal" type="button" data-copiar="" id="botao-principal">
@@ -862,7 +897,9 @@
     </div>
     <figcaption>Abrindo pelo computador? Escaneie com o celular e digite o valor no app.</figcaption>
   </figure>
+  </section>
 
+  <section class="tela tela-lista">
   <div class="divisor"><span>Cotas divertidas</span></div>
   <h2>Escolha o seu mimo</h2>
   <p class="subtitulo">São <span id="total-cotas">50</span> cotas absurdas, com valor de brincadeira. Toque nas que quiser — o carrinho soma tudo e vira um Pix só.</p>
@@ -876,7 +913,9 @@
     </span>
     <span class="livre-acao" id="livre-acao">Copiar</span>
   </button>
+  </section>
 
+  <section class="tela tela-fim">
   <div class="divisor"><span>Confira antes de enviar</span></div>
 
   <div class="conferencia">
@@ -893,6 +932,7 @@
     <a class="voltar" id="link-convite" href="#" hidden>Voltar ao convite</a>
     <p class="assinatura">Ana &amp; Ivan<small>28 de novembro de 2027</small></p>
   </div>
+  </section>
 </main>
 
 <section class="painel" id="painel" aria-hidden="true" aria-label="Itens do carrinho">
@@ -1126,6 +1166,10 @@
   var botaoCopiarCarrinho = document.getElementById("barra-copiar");
   var gradeCotas = document.getElementById("cotas");
   var primeiroDesenho = true;
+  var tinhaItens = false;
+  var reduzido = function(){
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
 
   function reais(v){
     var n = Number(v);
@@ -1211,6 +1255,12 @@
     botaoCopiarCarrinho.disabled = !tem;
     if (!tem) fecharPainel();
 
+    if (tem && !tinhaItens && !primeiroDesenho && !reduzido()){
+      barra.classList.add("sobe");
+      setTimeout(function(){ barra.classList.remove("sobe"); }, 320);
+    }
+    tinhaItens = tem;
+
     var grande, pequeno;
     if (!tem){
       grande = "Carrinho vazio";
@@ -1252,15 +1302,38 @@
   }
 
   function alterar(id, delta){
+    var sai = false;
     for (var i = 0; i < carrinho.length; i++){
       if (carrinho[i].id === id){
         carrinho[i].qtd += delta;
-        if (carrinho[i].qtd <= 0) carrinho.splice(i, 1);
+        if (carrinho[i].qtd <= 0){
+          carrinho.splice(i, 1);
+          sai = true;
+        }
         break;
       }
     }
+    if (sai && !reduzido()){
+      sairLinha(id, function(){
+        desenhar();
+        pulsarSelo(id);
+      });
+      return;
+    }
     desenhar();
     pulsarSelo(id);
+  }
+
+  function sairLinha(id, depois){
+    var alvo = listaPainel.querySelector('[data-menos="' + id + '"]');
+    var li = alvo ? alvo.closest("li") : null;
+    if (!li){ depois(); return; }
+    li.style.height = li.offsetHeight + "px";
+    requestAnimationFrame(function(){
+      li.classList.add("saindo");
+      li.style.height = "0px";
+      setTimeout(depois, 220);
+    });
   }
 
   function adicionar(botao){
