@@ -26,6 +26,12 @@
     --dourado-claro:#E3C87E;
     --tinta:#2A241C;
     --tinta-suave:#6B6152;
+
+    /* movimento: uma personalidade só, suave */
+    --ease:cubic-bezier(.4,0,.2,1);
+    --dur-toque:120ms;
+    --dur-estado:200ms;
+    --dur-entrada:300ms;
   }
 
   *{ box-sizing:border-box; }
@@ -84,6 +90,16 @@
     text-align:center;
   }
 
+  /* entrada do cabeçalho: uma vez, 55ms entre irmãos */
+  .topo > *{ animation:entra var(--dur-entrada) var(--ease) both; }
+  .topo > .nomes{ animation-delay:55ms; }
+  .topo > .data{ animation-delay:110ms; }
+  .topo > .recado{ animation-delay:165ms; }
+  @keyframes entra{
+    from{ opacity:0; transform:translateY(12px); }
+    to{ opacity:1; transform:none; }
+  }
+
   .retrato{
     width:min(66%,286px);
     margin:0 auto 18px;
@@ -102,6 +118,11 @@
     border-radius:50%;
     border:2px solid var(--dourado);
     filter:saturate(1.02) contrast(1.02);
+    animation:assenta 700ms var(--ease) both;
+  }
+  @keyframes assenta{
+    from{ transform:scale(1.06); }
+    to{ transform:scale(1); }
   }
 
   .nomes{
@@ -300,7 +321,7 @@
     cursor:pointer;
     color:var(--tinta);
     box-shadow:0 1px 0 rgba(42,36,28,.05);
-    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    transition:transform var(--dur-toque) var(--ease), border-color var(--dur-estado) var(--ease), box-shadow var(--dur-estado) var(--ease), background var(--dur-estado) var(--ease);
   }
   .cota:hover{
     transform:translateY(-2px);
@@ -308,7 +329,7 @@
     background:#FFFEFA;
     box-shadow:0 12px 22px -16px rgba(65,18,31,.75);
   }
-  .cota:active{ transform:translateY(0); }
+  .cota:active{ transform:translateY(0) scale(.985); }
 
   .cota-foto{
     position:relative;
@@ -368,6 +389,12 @@
     background:var(--vinho);
     border-color:var(--dourado-claro);
     color:var(--creme);
+  }
+  .pulso{ animation:pulso 320ms var(--ease); }
+  @keyframes pulso{
+    0%{ transform:scale(1); }
+    45%{ transform:scale(1.3); }
+    100%{ transform:scale(1); }
   }
 
   .cota-nome{
@@ -533,7 +560,10 @@
     position:fixed;
     left:50%;
     bottom:var(--barra-h);
-    transform:translateX(-50%);
+    transform:translate(-50%, 10px);
+    opacity:0;
+    visibility:hidden;
+    transition:transform var(--dur-entrada) var(--ease), opacity var(--dur-entrada) var(--ease), visibility var(--dur-entrada);
     width:min(620px,100%);
     max-height:min(62vh, 520px);
     overflow:auto;
@@ -542,6 +572,11 @@
     border-top:1px solid var(--dourado);
     box-shadow:0 -22px 44px -20px rgba(0,0,0,.55);
     padding:14px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .painel.aberto{
+    transform:translate(-50%, 0);
+    opacity:1;
+    visibility:visible;
   }
   .painel-topo{
     display:flex;
@@ -775,7 +810,7 @@
     font-size:.92rem;
     box-shadow:0 16px 34px -14px rgba(0,0,0,.7);
     opacity:0;
-    transition:transform .26s cubic-bezier(.22,1,.36,1), opacity .26s ease;
+    transition:transform .28s var(--ease), opacity .28s var(--ease);
     pointer-events:none;
   }
   .toast.mostra{
@@ -860,7 +895,7 @@
   </div>
 </main>
 
-<section class="painel" id="painel" hidden aria-label="Itens do carrinho">
+<section class="painel" id="painel" aria-hidden="true" aria-label="Itens do carrinho">
   <div class="painel-topo">
     <strong>Seu carrinho</strong>
     <button class="painel-fechar" id="painel-fechar" type="button" aria-label="Fechar carrinho">&times;</button>
@@ -1090,6 +1125,7 @@
   var botaoVer = document.getElementById("barra-ver");
   var botaoCopiarCarrinho = document.getElementById("barra-copiar");
   var gradeCotas = document.getElementById("cotas");
+  var primeiroDesenho = true;
 
   function reais(v){
     var n = Number(v);
@@ -1114,15 +1150,34 @@
     try { localStorage.setItem(MEMORIA, JSON.stringify(carrinho)); } catch(e){}
   }
 
+  var painelAberto = false;
+
+  function pulsar(el){
+    if (!el) return;
+    el.classList.remove("pulso");
+    void el.offsetWidth;
+    el.classList.add("pulso");
+    setTimeout(function(){ el.classList.remove("pulso"); }, 340);
+  }
+
+  function pulsarSelo(id){
+    var botao = gradeCotas.querySelector('.cota[data-id="' + id + '"]');
+    if (botao) pulsar(botao.querySelector(".cota-selo"));
+  }
+
   function abrirPainel(){
-    painel.hidden = false;
+    painelAberto = true;
+    painel.classList.add("aberto");
+    painel.setAttribute("aria-hidden", "false");
     botaoVer.setAttribute("aria-expanded", "true");
     botaoVer.textContent = "Fechar";
     clearTimeout(timer);
     toastEl.classList.remove("mostra");
   }
   function fecharPainel(){
-    painel.hidden = true;
+    painelAberto = false;
+    painel.classList.remove("aberto");
+    painel.setAttribute("aria-hidden", "true");
     botaoVer.setAttribute("aria-expanded", "false");
     botaoVer.textContent = "Ver";
   }
@@ -1167,7 +1222,12 @@
       grande = total === 1 ? "1 mimo" : total + " mimos";
       pequeno = "valor livre";
     }
-    document.getElementById("barra-total").textContent = grande;
+    var elTotal = document.getElementById("barra-total");
+    if (elTotal.textContent !== grande){
+      elTotal.textContent = grande;
+      if (tem && !primeiroDesenho) pulsar(elTotal);
+    }
+    primeiroDesenho = false;
     document.getElementById("barra-itens").textContent = pequeno;
     document.getElementById("painel-total").textContent = valor > 0 ? reais(valor) : "valor livre";
 
@@ -1200,6 +1260,7 @@
       }
     }
     desenhar();
+    pulsarSelo(id);
   }
 
   function adicionar(botao){
@@ -1212,6 +1273,7 @@
     }
     if (!achou) carrinho.push({ id: id, nome: nome, valor: valor, qtd: 1 });
     desenhar();
+    pulsarSelo(id);
     avisar("<b>" + nome + "</b> no carrinho.");
   }
 
@@ -1238,7 +1300,7 @@
   });
 
   botaoVer.addEventListener("click", function(){
-    if (painel.hidden) abrirPainel(); else fecharPainel();
+    if (painelAberto) fecharPainel(); else abrirPainel();
   });
   document.getElementById("painel-fechar").addEventListener("click", fecharPainel);
   document.getElementById("painel-esvaziar").addEventListener("click", function(){
@@ -1247,7 +1309,7 @@
     avisar("Carrinho esvaziado.");
   });
   document.addEventListener("keydown", function(ev){
-    if (ev.key === "Escape" && !painel.hidden) fecharPainel();
+    if (ev.key === "Escape" && painelAberto) fecharPainel();
   });
 
   botaoCopiarCarrinho.addEventListener("click", function(){

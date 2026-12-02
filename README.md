@@ -54,6 +54,24 @@ No topo do `<script>`:
 - `CONVITE_URL`: link de volta para o convite ou formulário de presença. Vazio esconde o link.
 - `PIX_BASE`: o código Copia e Cola do banco. Trocou de chave? Gere um código novo no app e substitua aqui.
 
+## Movimento
+
+Uma personalidade só, suave: `cubic-bezier(.4,0,.2,1)`, em três durações declaradas no `:root`.
+
+| O que | Duração |
+|---|---|
+| toque no card (hover, press) | 120ms |
+| mudança de estado (card entra no carrinho, selo) | 200ms |
+| entrada do cabeçalho, painel do carrinho, aviso | 300ms |
+| zoom de acomodação da foto do topo | 700ms, uma vez por carregamento |
+
+Não há animação de revelação por rolagem. Fade e slide em toda seção é o que deixa cara de
+template genérico e atrapalha a leitura de 51 cards. O que dá vida é a entrada única do
+cabeçalho (4 elementos, 55ms entre eles), o selo que pulsa quando a cota entra no carrinho e
+o total que pulsa quando muda.
+
+`prefers-reduced-motion: reduce` zera as durações e mantém o estado final — nada fica invisível.
+
 ## Publicação
 
 GitHub Pages, branch `main`, pasta raiz.
