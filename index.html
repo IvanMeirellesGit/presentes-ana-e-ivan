@@ -40,7 +40,7 @@
 
   [hidden]{ display:none !important; }
 
-  html{ -webkit-text-size-adjust:100%; }
+  html{ -webkit-text-size-adjust:100%; scrollbar-gutter:stable both-edges; }
 
   body{
     margin:0;
@@ -153,7 +153,7 @@
     text-align:left;
     font-size:.95rem;
     color:var(--tinta-suave);
-    margin:0 0 20px;
+    margin:0 0 clamp(24px,4vw,32px);
     max-width:44ch;
   }
 
@@ -195,10 +195,10 @@
   .passos{
     counter-reset:passo;
     list-style:none;
-    margin:22px 0 0;
+    margin:clamp(26px,5vw,34px) 0 0;
     padding:0;
     display:grid;
-    gap:8px;
+    gap:10px;
     font-size:.94rem;
     color:#4A4034;
   }
@@ -229,7 +229,8 @@
     display:grid;
     justify-items:center;
     gap:10px;
-    margin:4px 0 0;
+    width:fit-content;
+    margin:clamp(30px,6vw,44px) auto 0;
   }
   .qr-moldura{
     background:#fff;
@@ -239,7 +240,7 @@
   }
   .qr-moldura img{
     display:block;
-    width:clamp(190px,54vw,236px);
+    width:clamp(200px,58vw,264px);
     height:auto;
     image-rendering:pixelated;
   }
@@ -253,13 +254,13 @@
 
   /* ---- blocos: só respiro entre uma parte e outra ---- */
   .tela{
-    padding-top:clamp(44px,8vw,72px);
+    padding-top:clamp(64px,12vw,104px);
   }
   .tela-capa{
     padding-top:0;
     padding-bottom:clamp(6px,2vw,18px);
   }
-  .tela-lista{ padding-top:clamp(44px,8vw,72px); }
+  .tela-lista{ padding-top:clamp(64px,12vw,104px); }
 
   /* ---- cotas ---- */
   .cotas{
@@ -395,7 +396,7 @@
 
   .livre{
     width:100%;
-    margin-top:12px;
+    margin-top:clamp(22px,4vw,30px);
     display:flex;
     align-items:center;
     justify-content:space-between;
