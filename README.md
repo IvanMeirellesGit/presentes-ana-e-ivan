@@ -74,6 +74,22 @@ o total que pulsa quando muda.
 
 `prefers-reduced-motion: reduce` zera as durações e mantém o estado final — nada fica invisível.
 
+## Telas
+
+Sem medição de largura fixa: o cartão é `min(var(--largura), 100%)` e a variável vale 620px, passando
+a 700px a partir de 1200px de largura — a barra do carrinho e o painel usam a mesma variável, para
+não desalinhar.
+
+| Largura | O que muda |
+|---|---|
+| até 359px | títulos e data menores, para não quebrar linha à toa |
+| 360 a 559px | grid de 2 colunas |
+| 560px ou mais | grid de 3 colunas |
+| 1200px ou mais | cartão de 700px e mais respiro no grid |
+| celular deitado (altura até 520px) | foto do topo menor, QR menor, nome em escala reduzida |
+
+O selo de quantidade no card tem 24px, o mínimo de alvo de toque confortável.
+
 ## Publicação
 
 GitHub Pages, branch `main`, pasta raiz.
