@@ -1,7 +1,9 @@
 # Presentes · Ana & Ivan
 
 Página única do Pix dos noivos, feita para ficar no botão de presentes do convite.
-Estética puxada do convite impresso: fundo verde, cartão creme, detalhes em vinho e dourado.
+Estética puxada do convite impresso — verde, creme e vinho —, mas sem a camada de ornamentação de
+template: sem fios com rótulo em caixa alta, sem moldura dupla, sem preço em dourado, sem cursiva
+em título. A cursiva aparece só nos nomes e na assinatura; o resto é a serifada.
 
 ## Arquivos
 

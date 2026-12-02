@@ -66,22 +66,8 @@
     width:100%;
     max-width:620px;
     background:var(--papel);
-    border:1px solid var(--dourado);
-    box-shadow:
-      0 0 0 1px rgba(251,247,236,.6),
-      0 0 0 7px var(--papel),
-      0 0 0 8px rgba(198,162,76,.55),
-      0 28px 60px -18px rgba(0,0,0,.55);
+    box-shadow:0 18px 46px -24px rgba(0,0,0,.55);
     padding:clamp(22px,5vw,42px) clamp(18px,4.5vw,44px) clamp(24px,4.5vw,38px);
-  }
-
-  /* filete interno, como na moldura do convite */
-  .cartao::after{
-    content:"";
-    position:absolute;
-    inset:clamp(7px,1.6vw,12px);
-    border:1px solid rgba(198,162,76,.45);
-    pointer-events:none;
   }
 
   .topo{
@@ -102,12 +88,12 @@
 
   .retrato{
     width:min(66%,286px);
-    margin:0 auto 18px;
-    padding:7px;
-    background:var(--papel);
-    border:1px solid var(--dourado);
+    margin:0 auto 20px;
+    padding:0;
+    border:1px solid rgba(198,162,76,.8);
     border-radius:50%;
-    box-shadow:0 14px 30px -12px rgba(65,18,31,.45);
+    overflow:hidden;
+    box-shadow:0 10px 26px -14px rgba(65,18,31,.5);
   }
   .retrato img{
     display:block;
@@ -116,7 +102,6 @@
     aspect-ratio:1;
     object-fit:cover;
     border-radius:50%;
-    border:2px solid var(--dourado);
     filter:saturate(1.02) contrast(1.02);
     animation:assenta 700ms var(--ease) both;
   }
@@ -136,13 +121,11 @@
   }
 
   .data{
-    font-size:.78rem;
-    letter-spacing:.34em;
-    text-transform:uppercase;
+    font-size:.8rem;
+    letter-spacing:.16em;
     color:var(--tinta-suave);
-    margin:0 0 20px;
+    margin:0 0 22px;
   }
-  .data span{ color:var(--dourado); }
 
   .recado{
     font-size:1.09rem;
@@ -153,57 +136,35 @@
   }
   .recado em{ font-style:italic; color:var(--vinho); }
 
-  .divisor{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin:26px 0 22px;
-    color:var(--dourado);
-  }
-  .divisor::before,
-  .divisor::after{
-    content:"";
-    flex:1;
-    height:1px;
-    background:linear-gradient(90deg, transparent, rgba(198,162,76,.75), transparent);
-  }
-  .divisor span{
-    font-size:.72rem;
-    letter-spacing:.3em;
-    text-transform:uppercase;
-    color:var(--vinho);
-    white-space:nowrap;
-  }
-
   h2{
-    font-family:'Great Vibes', cursive;
-    font-weight:400;
-    font-size:clamp(1.9rem,6.5vw,2.4rem);
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-weight:600;
+    font-size:clamp(1.55rem,5vw,1.9rem);
+    letter-spacing:-.01em;
+    line-height:1.2;
     color:var(--vinho);
-    text-align:center;
-    margin:0 0 4px;
+    text-align:left;
+    margin:0 0 6px;
   }
   .subtitulo{
-    text-align:center;
+    text-align:left;
     font-size:.95rem;
     color:var(--tinta-suave);
-    margin:0 auto 18px;
-    max-width:38ch;
+    margin:0 0 20px;
+    max-width:44ch;
   }
 
   /* ---- botão principal ---- */
   .principal{
     display:block;
     width:100%;
-    border:1px solid var(--dourado);
-    background:linear-gradient(180deg, var(--vinho) 0%, var(--vinho-esc) 100%);
+    border:0;
+    background:var(--vinho);
     color:var(--creme);
     font-family:inherit;
-    font-size:1.06rem;
+    font-size:1.08rem;
     font-weight:600;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    padding:17px 20px;
+    padding:16px 20px;
     border-radius:2px;
     cursor:pointer;
     box-shadow:
@@ -212,15 +173,12 @@
     transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
   }
   .principal:hover{
-    background:linear-gradient(180deg, #6B2038 0%, #4A1524 100%);
+    background:var(--vinho-esc);
     transform:translateY(-1px);
-    box-shadow:inset 0 0 0 1px rgba(227,200,126,.5), 0 14px 26px -10px rgba(65,18,31,.8);
+    box-shadow:0 14px 26px -12px rgba(65,18,31,.8);
   }
   .principal:active{ transform:translateY(0); }
-  .principal.feito{
-    background:linear-gradient(180deg,#3E5730 0%,#2C3F22 100%);
-    border-color:var(--dourado-claro);
-  }
+  .principal.feito{ background:#3E5730; }
 
   .dica{
     text-align:center;
@@ -257,10 +215,9 @@
     font-size:.68rem;
     font-weight:600;
     color:var(--vinho);
-    border:1px solid var(--dourado);
-    border-radius:50%;
-    background:var(--creme);
-    transform:translateY(2px);
+    background:none;
+    transform:none;
+    font-variant-numeric:tabular-nums;
   }
   .passos li > span{ flex:1; }
 
@@ -274,9 +231,7 @@
   .qr-moldura{
     background:#fff;
     padding:12px;
-    border:1px solid var(--dourado);
-    box-shadow:0 10px 24px -14px rgba(42,36,28,.6);
-    border-radius:3px;
+    border:1px solid rgba(42,36,28,.14);
     line-height:0;
   }
   .qr-moldura img{
@@ -296,6 +251,8 @@
   /* ---- páginas: o bloco sobe inteiro ---- */
   html{ scroll-snap-type:y proximity; }
 
+  .tela-capa{ padding-bottom:7vh; }
+
   .tela{
     display:flex;
     flex-direction:column;
@@ -307,6 +264,7 @@
   .tela-lista{
     min-height:0;
     scroll-snap-align:none;
+    padding-top:6px;
   }
   .tela-fim{ min-height:0; }
   .tela-fim{ display:block; }
@@ -314,7 +272,7 @@
   /* ---- cotas ---- */
   .cotas{
     display:grid;
-    gap:10px;
+    gap:16px 14px;
     grid-template-columns:1fr 1fr;
     margin:0;
     padding:0;
@@ -332,22 +290,16 @@
     flex-direction:column;
     text-align:left;
     font-family:inherit;
-    background:#FFFDF6;
-    border:1px solid rgba(198,162,76,.5);
+    background:transparent;
+    border:0;
     border-radius:2px;
-    padding:7px 7px 10px;
+    padding:0 0 10px;
     cursor:pointer;
     color:var(--tinta);
-    box-shadow:0 1px 0 rgba(42,36,28,.05);
-    transition:transform var(--dur-toque) var(--ease), border-color var(--dur-estado) var(--ease), box-shadow var(--dur-estado) var(--ease), background var(--dur-estado) var(--ease);
+    transition:background var(--dur-estado) var(--ease);
   }
-  .cota:hover{
-    transform:translateY(-2px);
-    border-color:var(--dourado);
-    background:#FFFEFA;
-    box-shadow:0 12px 22px -16px rgba(65,18,31,.75);
-  }
-  .cota:active{ transform:translateY(0) scale(.985); }
+  .cota:hover .cota-foto img{ transform:scale(1.04); }
+  .cota:active{ transform:scale(.99); }
 
   .cota-foto{
     position:relative;
@@ -368,7 +320,7 @@
     height:100%;
     object-fit:cover;
     opacity:0;
-    transition:opacity .3s ease;
+    transition:opacity .3s ease, transform var(--dur-estado) var(--ease);
   }
   .cota-foto.tem-foto img{ opacity:1; }
 
@@ -440,7 +392,7 @@
     font-size:.9rem;
     font-weight:600;
     letter-spacing:.01em;
-    color:#8A6A21;
+    color:var(--tinta);
     font-variant-numeric:tabular-nums;
   }
   .cota.no-carrinho{
@@ -472,9 +424,7 @@
   .livre-sub{ font-size:.84rem; line-height:1.35; color:var(--tinta-suave); font-style:italic; }
   .livre-acao{
     flex:none;
-    font-size:.68rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
+    font-size:.8rem;
     color:var(--vinho);
     border:1px solid rgba(94,27,47,.35);
     border-radius:2px;
@@ -498,8 +448,8 @@
     justify-content:space-between;
     gap:12px;
     padding:11px 14px calc(11px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg, var(--vinho) 0%, var(--vinho-esc) 100%);
-    border-top:1px solid var(--dourado);
+    background:var(--vinho-esc);
+    border-top:1px solid rgba(227,200,126,.35);
     box-shadow:0 -16px 32px -18px rgba(0,0,0,.7);
     transition:background .2s ease;
   }
@@ -509,8 +459,8 @@
     to{ transform:translate(-50%, 0); }
   }
   .barra.vazia{
-    background:linear-gradient(180deg, #FBF7EC 0%, #F1E7CF 100%);
-    border-top:1px solid rgba(198,162,76,.55);
+    background:var(--papel);
+    border-top:1px solid rgba(42,36,28,.12);
     box-shadow:0 -12px 26px -20px rgba(42,36,28,.45);
   }
   .barra.vazia .barra-total{ color:var(--vinho); }
@@ -535,9 +485,8 @@
     font-variant-numeric:tabular-nums;
   }
   .barra-itens{
-    font-size:.62rem;
-    letter-spacing:.18em;
-    text-transform:uppercase;
+    font-size:.7rem;
+    letter-spacing:.02em;
     color:var(--dourado-claro);
     white-space:nowrap;
     overflow:hidden;
@@ -551,9 +500,7 @@
   }
   .barra-ver{
     font-family:inherit;
-    font-size:.68rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
+    font-size:.78rem;
     color:var(--creme);
     background:transparent;
     border:1px solid rgba(227,200,126,.5);
@@ -564,10 +511,8 @@
   .barra-ver:hover{ border-color:var(--dourado-claro); }
   .barra-copiar{
     font-family:inherit;
-    font-size:.76rem;
+    font-size:.86rem;
     font-weight:600;
-    letter-spacing:.08em;
-    text-transform:uppercase;
     color:var(--vinho-esc);
     background:linear-gradient(180deg, #EBD79A 0%, var(--dourado) 100%);
     border:1px solid var(--dourado-claro);
@@ -610,9 +555,9 @@
     border-bottom:1px solid rgba(198,162,76,.45);
   }
   .painel-topo strong{
-    font-family:'Great Vibes', cursive;
-    font-weight:400;
-    font-size:1.5rem;
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-weight:600;
+    font-size:1.2rem;
     color:var(--vinho);
     line-height:1;
   }
@@ -659,9 +604,7 @@
   }
   .painel-item-nome small{
     display:block;
-    font-size:.7rem;
-    letter-spacing:.1em;
-    text-transform:uppercase;
+    font-size:.76rem;
     color:var(--tinta-suave);
   }
   .qtd{
@@ -711,9 +654,7 @@
   }
   .painel-esvaziar{
     font-family:inherit;
-    font-size:.66rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
+    font-size:.78rem;
     color:var(--tinta-suave);
     background:transparent;
     border:0;
@@ -724,9 +665,7 @@
   }
   .painel-esvaziar:hover{ color:var(--vinho); }
   .painel-total{
-    font-size:.72rem;
-    letter-spacing:.14em;
-    text-transform:uppercase;
+    font-size:.8rem;
     color:var(--tinta-suave);
   }
   .painel-total b{
@@ -754,9 +693,7 @@
     align-items:baseline;
   }
   .conferencia dt{
-    font-size:.7rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
+    font-size:.8rem;
     color:var(--tinta-suave);
   }
   .conferencia dd{
@@ -777,9 +714,7 @@
     margin-top:10px;
     width:100%;
     font-family:inherit;
-    font-size:.74rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
+    font-size:.85rem;
     color:var(--vinho);
     background:transparent;
     border:1px solid rgba(94,27,47,.35);
@@ -797,9 +732,7 @@
   }
   .voltar{
     display:inline-block;
-    font-size:.76rem;
-    letter-spacing:.18em;
-    text-transform:uppercase;
+    font-size:.86rem;
     text-decoration:none;
     color:var(--vinho);
     border-bottom:1px solid var(--dourado);
@@ -816,9 +749,8 @@
   .assinatura small{
     display:block;
     font-family:'Cormorant Garamond', serif;
-    font-size:.68rem;
-    letter-spacing:.3em;
-    text-transform:uppercase;
+    font-size:.78rem;
+    letter-spacing:.06em;
     color:var(--tinta-suave);
     margin-top:8px;
   }
@@ -866,7 +798,7 @@
     </div>
 
     <h1 class="nomes">Ana &amp; Ivan</h1>
-    <p class="data">28 <span>·</span> 11 <span>·</span> 2027 <span>·</span> Rio de Janeiro</p>
+    <p class="data">28 de novembro de 2027 &middot; Rio de Janeiro</p>
 
     <p class="recado">
       O maior presente é ter você com a gente nesse dia.
@@ -876,8 +808,6 @@
   </section>
 
   <section class="tela tela-pix">
-  <div class="divisor"><span>Pix dos noivos</span></div>
-
   <button class="principal" type="button" data-copiar="" id="botao-principal">
     Copiar código Pix
   </button>
@@ -889,8 +819,6 @@
     <li><span>No app do banco, escolha Pix &rarr; Pix Copia e Cola, cole e confirme que o recebedor é <strong>IVAN ROBERTO MEIRELLES</strong>.</span></li>
   </ol>
 
-  <div class="divisor"><span>ou aponte a câmera</span></div>
-
   <figure class="qr">
     <div class="qr-moldura">
       <img src="qrcode-pix.png" width="686" height="686" alt="QR Code Pix para pagamento sem valor definido">
@@ -900,8 +828,7 @@
   </section>
 
   <section class="tela tela-lista">
-  <div class="divisor"><span>Cotas divertidas</span></div>
-  <h2>Escolha o seu mimo</h2>
+  <h2>Escolha uma cota</h2>
   <p class="subtitulo">São <span id="total-cotas">50</span> cotas absurdas, com valor de brincadeira. Toque nas que quiser — o carrinho soma tudo e vira um Pix só.</p>
 
   <ul class="cotas" id="cotas"></ul>
@@ -916,8 +843,6 @@
   </section>
 
   <section class="tela tela-fim">
-  <div class="divisor"><span>Confira antes de enviar</span></div>
-
   <div class="conferencia">
     <dl>
       <dt>Recebedor</dt><dd>IVAN ROBERTO MEIRELLES</dd>
